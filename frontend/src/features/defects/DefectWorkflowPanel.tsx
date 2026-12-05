@@ -64,14 +64,26 @@ export default function DefectWorkflowPanel({
     onUpdated,
     onClose,
 }: Props) {
-    const [members, setMembers] =
-        useState<ProjectMemberResponse[]>([])
+    const [memberLoad, setMemberLoad] = useState<{
+        requestKey: string
+        members: ProjectMemberResponse[]
+        error: string | null
+    } | null>(null)
 
-    const [loadingMembers, setLoadingMembers] =
-        useState(true)
+    const memberRequestKey = JSON.stringify([
+        projectId,
+        token,
+    ])
 
-    const [membersError, setMembersError] =
-        useState<string | null>(null)
+    // Ignore data belonging to another project or token.
+    const currentMemberLoad =
+        memberLoad?.requestKey === memberRequestKey
+            ? memberLoad
+            : null
+
+    const members = currentMemberLoad?.members ?? []
+    const membersError = currentMemberLoad?.error ?? null
+    const loadingMembers = currentMemberLoad === null
 
     const [busy, setBusy] = useState(false)
 
@@ -91,35 +103,32 @@ export default function DefectWorkflowPanel({
     useEffect(() => {
         const controller = new AbortController()
 
-        setMembers([])
-        setMembersError(null)
-        setLoadingMembers(true)
-
         void getProjectMembers(
             token,
             projectId,
             controller.signal,
         )
             .then(result => {
-                if (!controller.signal.aborted) {
-                    setMembers(result)
-                }
+                if (controller.signal.aborted) return
+
+                setMemberLoad({
+                    requestKey: memberRequestKey,
+                    members: result,
+                    error: null,
+                })
             })
             .catch(caught => {
-                if (!controller.signal.aborted) {
-                    setMembersError(
-                        errorMessage(caught),
-                    )
-                }
-            })
-            .finally(() => {
-                if (!controller.signal.aborted) {
-                    setLoadingMembers(false)
-                }
+                if (controller.signal.aborted) return
+
+                setMemberLoad({
+                    requestKey: memberRequestKey,
+                    members: [],
+                    error: errorMessage(caught),
+                })
             })
 
         return () => controller.abort()
-    }, [token, projectId])
+    }, [token, projectId, memberRequestKey])
 
     // ==========================================
     // ACTIVE MEMBERSHIP CHECK

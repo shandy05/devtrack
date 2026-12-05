@@ -380,7 +380,7 @@ export default function DashboardPage() {
     const [stats, setStats] =
         useState<DashboardStatsResponse | null>(null)
 
-    const [loading, setLoading] = useState(true)
+    const [completedStatsKey, setCompletedStatsKey] = useState<string | null>(null)
 
     const [error, setError] =
         useState<string | null>(null)
@@ -388,6 +388,8 @@ export default function DashboardPage() {
     const [refreshKey, setRefreshKey] = useState(0)
 
     const userId = user?.id
+    const statsRequestKey = JSON.stringify([token, userId, refreshKey])
+    const loading = Boolean(token) && userId != null && completedStatsKey !== statsRequestKey
 
     // ==========================================
     // LOAD DASHBOARD DATA
@@ -395,15 +397,11 @@ export default function DashboardPage() {
 
     useEffect(() => {
         if (!token || userId == null) {
-            setStats(null)
-            setLoading(false)
             return
         }
 
         const controller = new AbortController()
 
-        setLoading(true)
-        setError(null)
 
         void getDashboardStats(
             token,
@@ -412,6 +410,7 @@ export default function DashboardPage() {
             .then(result => {
                 if (!controller.signal.aborted) {
                     setStats(result)
+                    setError(null)
                 }
             })
             .catch(caught => {
@@ -422,7 +421,7 @@ export default function DashboardPage() {
             })
             .finally(() => {
                 if (!controller.signal.aborted) {
-                    setLoading(false)
+                    setCompletedStatsKey(statsRequestKey)
                 }
             })
 
@@ -431,6 +430,7 @@ export default function DashboardPage() {
         token,
         userId,
         refreshKey,
+        statsRequestKey,
     ])
 
     if (!user) {

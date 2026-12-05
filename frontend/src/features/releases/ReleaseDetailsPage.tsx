@@ -80,8 +80,7 @@ export default function ReleaseDetailsPage() {
     const [readiness, setReadiness] =
         useState<ReleaseReadiness | null>(null)
 
-    const [releaseLoading, setReleaseLoading] =
-        useState(true)
+    const [finishedReleaseKey, setFinishedReleaseKey] = useState<string | null>(null)
 
     const [releaseError, setReleaseError] =
         useState<string | null>(null)
@@ -100,13 +99,17 @@ export default function ReleaseDetailsPage() {
             null,
         )
 
-    const [blockersLoading, setBlockersLoading] =
-        useState(true)
+    const [finishedBlockersKey, setFinishedBlockersKey] = useState<string | null>(null)
 
     const [blockersError, setBlockersError] =
         useState<string | null>(null)
 
     const [refreshKey, setRefreshKey] = useState(0)
+
+    const releaseRequestKey = JSON.stringify([token, projectId, releaseId, refreshKey])
+    const blockersRequestKey = JSON.stringify([token, projectId, releaseId, blockerPage, refreshKey])
+    const releaseLoading = validIds && finishedReleaseKey !== releaseRequestKey
+    const blockersLoading = validIds && finishedBlockersKey !== blockersRequestKey
 
     // ==========================================
     // LOAD RELEASE + READINESS
@@ -123,11 +126,6 @@ export default function ReleaseDetailsPage() {
 
         let active = true
 
-        setReleaseLoading(true)
-        setRelease(null)
-        setReadiness(null)
-        setReleaseError(null)
-        setReadinessError(null)
 
         async function loadRelease() {
             const results = await Promise.allSettled([
@@ -139,6 +137,10 @@ export default function ReleaseDetailsPage() {
                 return
             }
 
+            setRelease(null)
+            setReadiness(null)
+            setReleaseError(null)
+            setReadinessError(null)
             const [releaseResult, readinessResult] = results
 
             if (releaseResult.status === 'fulfilled') {
@@ -157,7 +159,7 @@ export default function ReleaseDetailsPage() {
                 )
             }
 
-            setReleaseLoading(false)
+            setFinishedReleaseKey(releaseRequestKey)
         }
 
         void loadRelease()
@@ -171,6 +173,7 @@ export default function ReleaseDetailsPage() {
         releaseId,
         validIds,
         refreshKey,
+        releaseRequestKey,
     ])
 
     // ==========================================
@@ -184,9 +187,6 @@ export default function ReleaseDetailsPage() {
 
         let active = true
 
-        setBlockersLoading(true)
-        setBlockersError(null)
-        setBlockers(null)
 
         api
             .getBlockingDefects(
@@ -213,10 +213,12 @@ export default function ReleaseDetailsPage() {
                     return
                 }
 
+                setBlockersError(null)
                 setBlockers(result)
             })
             .catch((error: unknown) => {
                 if (active) {
+                    setBlockers(null)
                     setBlockersError(
                         getErrorMessage(error),
                     )
@@ -224,7 +226,7 @@ export default function ReleaseDetailsPage() {
             })
             .finally(() => {
                 if (active) {
-                    setBlockersLoading(false)
+                    setFinishedBlockersKey(blockersRequestKey)
                 }
             })
 
@@ -238,6 +240,7 @@ export default function ReleaseDetailsPage() {
         validIds,
         blockerPage,
         refreshKey,
+        blockersRequestKey,
     ])
 
     // ==========================================

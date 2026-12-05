@@ -75,53 +75,63 @@ export default function ReleasesPage() {
 
     const [page, setPage] = useState(0)
 
-    const [data, setData] =
-        useState<PageResponse<ProjectRelease> | null>(
-            null,
-        )
-
-    const [loading, setLoading] = useState(true)
-
-    const [error, setError] =
-        useState<string | null>(null)
+    const [loadResult, setLoadResult] = useState<{
+        requestKey: string
+        data: PageResponse<ProjectRelease> | null
+        error: string | null
+    } | null>(null)
 
     const [refreshKey, setRefreshKey] = useState(0)
+
+    const requestKey = JSON.stringify([
+        projectId,
+        token,
+        page,
+        refreshKey,
+    ])
+
+    // Use only results from the currently selected request.
+    const currentResult =
+        validProjectId &&
+        loadResult?.requestKey === requestKey
+            ? loadResult
+            : null
+
+    const data = currentResult?.data ?? null
+    const error = currentResult?.error ?? null
+    const loading = validProjectId && currentResult === null
 
     // ==========================================
     // LOAD RELEASES
     // ==========================================
-
     useEffect(() => {
-        if (!validProjectId) {
-            return
-        }
+        if (!validProjectId) return
 
         let cancelled = false
 
-        setLoading(true)
-        setError(null)
-
-        api
+        void api
             .listReleases(
                 projectId,
                 page,
                 PAGE_SIZE,
             )
-            .then((result) => {
-                if (!cancelled) {
-                    setData(result)
-                }
+            .then(result => {
+                if (cancelled) return
+
+                setLoadResult({
+                    requestKey,
+                    data: result,
+                    error: null,
+                })
             })
             .catch((caught: unknown) => {
-                if (!cancelled) {
-                    setData(null)
-                    setError(errorMessage(caught))
-                }
-            })
-            .finally(() => {
-                if (!cancelled) {
-                    setLoading(false)
-                }
+                if (cancelled) return
+
+                setLoadResult({
+                    requestKey,
+                    data: null,
+                    error: errorMessage(caught),
+                })
             })
 
         return () => {
@@ -133,6 +143,7 @@ export default function ReleasesPage() {
         page,
         validProjectId,
         refreshKey,
+        requestKey,
     ])
 
     // ==========================================

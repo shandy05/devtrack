@@ -92,8 +92,8 @@ export default function DefectDiscussionPanel({
     const [activities, setActivities] =
         useState<PaginatedResponse<DefectActivityResponse> | null>(null)
 
-    const [activityLoading, setActivityLoading] =
-        useState(true)
+    const [completedActivityKey, setCompletedActivityKey] =
+        useState<string | null>(null)
 
     const [activityError, setActivityError] =
         useState<string | null>(null)
@@ -110,14 +110,31 @@ export default function DefectDiscussionPanel({
     const [comments, setComments] =
         useState<PaginatedResponse<DefectCommentResponse> | null>(null)
 
-    const [commentLoading, setCommentLoading] =
-        useState(true)
+    const [completedCommentKey, setCompletedCommentKey] =
+        useState<string | null>(null)
 
     const [commentError, setCommentError] =
         useState<string | null>(null)
 
     const [commentRefresh, setCommentRefresh] =
         useState(0)
+
+    // Request identity changes whenever data must reload.
+    const activityKey = JSON.stringify([
+        token, projectId, defectId, defectVersion,
+        activityPage, activityRefresh,
+    ])
+
+    const commentKey = JSON.stringify([
+        token, projectId, defectId,
+        commentPage, commentRefresh,
+    ])
+
+    const activityLoading =
+        completedActivityKey !== activityKey
+
+    const commentLoading =
+        completedCommentKey !== commentKey
 
     const [newComment, setNewComment] = useState('')
 
@@ -141,8 +158,6 @@ export default function DefectDiscussionPanel({
     useEffect(() => {
         const controller = new AbortController()
 
-        setActivityLoading(true)
-        setActivityError(null)
 
         void getDefectActivities(
             token,
@@ -155,6 +170,7 @@ export default function DefectDiscussionPanel({
             .then(result => {
                 if (!controller.signal.aborted) {
                     setActivities(result)
+                    setActivityError(null)
                 }
             })
             .catch(caught => {
@@ -165,7 +181,7 @@ export default function DefectDiscussionPanel({
             })
             .finally(() => {
                 if (!controller.signal.aborted) {
-                    setActivityLoading(false)
+                    setCompletedActivityKey(activityKey)
                 }
             })
 
@@ -177,6 +193,7 @@ export default function DefectDiscussionPanel({
         defectVersion,
         activityPage,
         activityRefresh,
+        activityKey,
     ])
 
     // ==========================================
@@ -186,8 +203,6 @@ export default function DefectDiscussionPanel({
     useEffect(() => {
         const controller = new AbortController()
 
-        setCommentLoading(true)
-        setCommentError(null)
 
         void getDefectComments(
             token,
@@ -200,6 +215,7 @@ export default function DefectDiscussionPanel({
             .then(result => {
                 if (!controller.signal.aborted) {
                     setComments(result)
+                    setCommentError(null)
                 }
             })
             .catch(caught => {
@@ -210,7 +226,7 @@ export default function DefectDiscussionPanel({
             })
             .finally(() => {
                 if (!controller.signal.aborted) {
-                    setCommentLoading(false)
+                    setCompletedCommentKey(commentKey)
                 }
             })
 
@@ -221,6 +237,7 @@ export default function DefectDiscussionPanel({
         defectId,
         commentPage,
         commentRefresh,
+        commentKey,
     ])
 
     function refreshActivities(): void {
@@ -413,7 +430,7 @@ export default function DefectDiscussionPanel({
                     </p>
                 )}
 
-                {activityError && (
+                {!activityLoading && activityError && (
                     <div
                         className="dt-defect-error"
                         role="alert"
@@ -543,7 +560,7 @@ export default function DefectDiscussionPanel({
                     </div>
                 )}
 
-                {commentError && (
+                {!commentLoading && commentError && (
                     <div
                         className="dt-defect-error"
                         role="alert"

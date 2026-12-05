@@ -138,15 +138,18 @@ export default function TesterDefectReviewPanel({
 
     const [refreshKey, setRefreshKey] = useState(0)
     const [saving, setSaving] = useState(false)
-    const [loadingComments, setLoadingComments] =
-        useState(true)
+    const [finishedCommentsKey, setFinishedCommentsKey] = useState<string | null>(null)
 
-    const [loadingActivities, setLoadingActivities] =
-        useState(true)
+    const [finishedActivitiesKey, setFinishedActivitiesKey] = useState<string | null>(null)
 
     const [commentError, setCommentError] = useState('')
     const [activityError, setActivityError] = useState('')
     const [saveMessage, setSaveMessage] = useState('')
+
+    const commentsRequestKey = JSON.stringify([projectId, defectId, token, commentPage, refreshKey])
+    const activitiesRequestKey = JSON.stringify([projectId, defectId, token, activityPage, refreshKey])
+    const loadingComments = finishedCommentsKey !== commentsRequestKey
+    const loadingActivities = finishedActivitiesKey !== activitiesRequestKey
 
     // ==========================================
     // LOAD COMMENTS
@@ -155,8 +158,6 @@ export default function TesterDefectReviewPanel({
     useEffect(() => {
         const controller = new AbortController()
 
-        setLoadingComments(true)
-        setCommentError('')
 
         async function loadComments() {
             try {
@@ -192,6 +193,7 @@ export default function TesterDefectReviewPanel({
                     setComments(
                         data as PageData<DefectComment>,
                     )
+                    setCommentError('')
                 }
             } catch (error) {
                 if (!controller.signal.aborted) {
@@ -199,7 +201,7 @@ export default function TesterDefectReviewPanel({
                 }
             } finally {
                 if (!controller.signal.aborted) {
-                    setLoadingComments(false)
+                    setFinishedCommentsKey(commentsRequestKey)
                 }
             }
         }
@@ -213,6 +215,7 @@ export default function TesterDefectReviewPanel({
         token,
         commentPage,
         refreshKey,
+        commentsRequestKey,
     ])
 
     // ==========================================
@@ -222,8 +225,6 @@ export default function TesterDefectReviewPanel({
     useEffect(() => {
         const controller = new AbortController()
 
-        setLoadingActivities(true)
-        setActivityError('')
 
         async function loadActivities() {
             try {
@@ -259,6 +260,7 @@ export default function TesterDefectReviewPanel({
                     setActivities(
                         data as PageData<DefectActivity>,
                     )
+                    setActivityError('')
                 }
             } catch (error) {
                 if (!controller.signal.aborted) {
@@ -266,7 +268,7 @@ export default function TesterDefectReviewPanel({
                 }
             } finally {
                 if (!controller.signal.aborted) {
-                    setLoadingActivities(false)
+                    setFinishedActivitiesKey(activitiesRequestKey)
                 }
             }
         }
@@ -280,6 +282,7 @@ export default function TesterDefectReviewPanel({
         token,
         activityPage,
         refreshKey,
+        activitiesRequestKey,
     ])
 
     // ==========================================

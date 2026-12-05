@@ -161,8 +161,7 @@ export default function TesterVerificationPage() {
     const [projectId, setProjectId] =
         useState<number | null>(null)
 
-    const [projectLoading, setProjectLoading] =
-        useState(true)
+    const [finishedProjectsKey, setFinishedProjectsKey] = useState<string | null>(null)
 
     const [projectError, setProjectError] =
         useState('')
@@ -175,8 +174,7 @@ export default function TesterVerificationPage() {
     const [defectPage, setDefectPage] =
         useState<DefectPage | null>(null)
 
-    const [defectsLoading, setDefectsLoading] =
-        useState(false)
+    const [finishedQueueKey, setFinishedQueueKey] = useState<string | null>(null)
 
     const [defectsError, setDefectsError] =
         useState('')
@@ -193,8 +191,13 @@ export default function TesterVerificationPage() {
     const [expandedId, setExpandedId] =
         useState<number | null>(null)
 
-    const [notice, setNotice] =
-        useState<Notice | null>(null)
+    const [notice, setNotice] = useState<Notice | null>(null)
+
+    const projectsRequestKey = JSON.stringify([token, user?.role, projectsRefreshKey])
+    const queueRequestKey = JSON.stringify([token, user?.role, projectId, status, page, queueRefreshKey])
+    const validTester = user?.role === 'TESTER' && Boolean(token)
+    const projectLoading = validTester && finishedProjectsKey !== projectsRequestKey
+    const defectsLoading = validTester && projectId != null && finishedQueueKey !== queueRequestKey
 
     // ==========================================
     // LOAD ACCESSIBLE PROJECTS
@@ -202,14 +205,11 @@ export default function TesterVerificationPage() {
 
     useEffect(() => {
         if (!token || user?.role !== 'TESTER') {
-            setProjectLoading(false)
             return
         }
 
         const controller = new AbortController()
 
-        setProjectLoading(true)
-        setProjectError('')
 
         async function loadProjects() {
             try {
@@ -240,6 +240,7 @@ export default function TesterVerificationPage() {
                 const available = data as Project[]
 
                 setProjects(available)
+                setProjectError('')
 
                 setProjectId(previous => {
                     if (
@@ -260,7 +261,7 @@ export default function TesterVerificationPage() {
                 setProjectId(null)
             } finally {
                 if (!controller.signal.aborted) {
-                    setProjectLoading(false)
+                    setFinishedProjectsKey(projectsRequestKey)
                 }
             }
         }
@@ -272,6 +273,7 @@ export default function TesterVerificationPage() {
         token,
         user?.role,
         projectsRefreshKey,
+        projectsRequestKey,
     ])
 
     // ==========================================
@@ -284,16 +286,11 @@ export default function TesterVerificationPage() {
             !projectId ||
             user?.role !== 'TESTER'
         ) {
-            setDefectPage(null)
-            setDefectsLoading(false)
             return
         }
 
         const controller = new AbortController()
 
-        setDefectsLoading(true)
-        setDefectsError('')
-        setDefectPage(null)
 
         async function loadDefects() {
             try {
@@ -342,14 +339,16 @@ export default function TesterVerificationPage() {
 
                 if (!controller.signal.aborted) {
                     setDefectPage(result)
+                    setDefectsError('')
                 }
             } catch (error) {
                 if (!controller.signal.aborted) {
+                    setDefectPage(null)
                     setDefectsError(errorMessage(error))
                 }
             } finally {
                 if (!controller.signal.aborted) {
-                    setDefectsLoading(false)
+                    setFinishedQueueKey(queueRequestKey)
                 }
             }
         }
@@ -364,6 +363,7 @@ export default function TesterVerificationPage() {
         status,
         page,
         queueRefreshKey,
+        queueRequestKey,
     ])
 
     // ==========================================

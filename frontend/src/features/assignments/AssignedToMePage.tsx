@@ -198,23 +198,44 @@ async function loadAssignedDefects(
 // MAIN PAGE
 // ==========================================
 
+const EMPTY_ASSIGNED_DEFECTS: AssignedDefect[] = []
+const EMPTY_FAILED_PROJECTS: string[] = []
+
 export default function AssignedToMePage() {
     const { user, token } = useAuth()
 
     const userId = user?.id
 
-    const [defects, setDefects] =
-        useState<AssignedDefect[]>([])
-
-    const [failedProjects, setFailedProjects] =
-        useState<string[]>([])
-
-    const [loading, setLoading] = useState(true)
-
-    const [error, setError] =
-        useState<string | null>(null)
+    const [loadState, setLoadState] = useState<{
+        requestKey: string
+        result: LoadResult | null
+        error: string | null
+    } | null>(null)
 
     const [refreshKey, setRefreshKey] = useState(0)
+
+    const requestKey = JSON.stringify([
+        token, userId, refreshKey,
+    ])
+
+    // Show data only for the current authenticated request.
+    const currentLoad =
+        token &&
+        userId != null &&
+        loadState?.requestKey === requestKey
+            ? loadState
+            : null
+
+    const defects =
+        currentLoad?.result?.defects ?? EMPTY_ASSIGNED_DEFECTS
+
+    const failedProjects =
+        currentLoad?.result?.failedProjects ?? EMPTY_FAILED_PROJECTS
+
+    const error = currentLoad?.error ?? null
+
+    const loading =
+        Boolean(token) && userId != null && currentLoad === null
 
     // ==========================================
     // FILTERS
@@ -233,19 +254,10 @@ export default function AssignedToMePage() {
     // ==========================================
     // LOAD DATA
     // ==========================================
-
     useEffect(() => {
-        if (!token || userId == null) {
-            setLoading(false)
-            setDefects([])
-            return
-        }
+        if (!token || userId == null) return
 
         const controller = new AbortController()
-
-        setLoading(true)
-        setError(null)
-        setFailedProjects([])
 
         void loadAssignedDefects(
             token,
@@ -255,28 +267,26 @@ export default function AssignedToMePage() {
             .then(result => {
                 if (controller.signal.aborted) return
 
-                setDefects(result.defects)
-
-                setFailedProjects(
-                    result.failedProjects,
-                )
+                setLoadState({
+                    requestKey,
+                    result,
+                    error: null,
+                })
 
                 setPage(0)
             })
             .catch(caught => {
                 if (controller.signal.aborted) return
 
-                setDefects([])
-                setError(getMessage(caught))
-            })
-            .finally(() => {
-                if (!controller.signal.aborted) {
-                    setLoading(false)
-                }
+                setLoadState({
+                    requestKey,
+                    result: null,
+                    error: getMessage(caught),
+                })
             })
 
         return () => controller.abort()
-    }, [token, userId, refreshKey])
+    }, [token, userId, requestKey])
 
     // ==========================================
     // METRICS

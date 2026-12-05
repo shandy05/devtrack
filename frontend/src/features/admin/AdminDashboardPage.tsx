@@ -103,10 +103,11 @@ export default function AdminDashboardPage({
     const [stats, setStats] =
         useState<DashboardStatsResponse | null>(null)
 
-    const [loading, setLoading] = useState(true)
+    const [completedUsersKey, setCompletedUsersKey] =
+        useState<string | null>(null)
 
-    const [statsLoading, setStatsLoading] =
-        useState(false)
+    const [completedStatsKey, setCompletedStatsKey] =
+        useState<string | null>(null)
 
     const [error, setError] = useState('')
 
@@ -115,6 +116,23 @@ export default function AdminDashboardPage({
 
     const [refreshKey, setRefreshKey] =
         useState(0)
+
+    // A refresh or authentication change makes old results stale.
+    const usersRequestKey = JSON.stringify([
+        token, user?.id, user?.role, refreshKey,
+    ])
+    const statsRequestKey = JSON.stringify([
+        mode, token, user?.id, user?.role, refreshKey,
+    ])
+    const loading =
+        user?.role === 'ADMIN' &&
+        Boolean(token) &&
+        completedUsersKey !== usersRequestKey
+    const statsLoading =
+        mode === 'overview' &&
+        user?.role === 'ADMIN' &&
+        Boolean(token) &&
+        completedStatsKey !== statsRequestKey
 
     // ==========================================
     // USER MANAGEMENT STATE
@@ -142,50 +160,32 @@ export default function AdminDashboardPage({
     // ==========================================
 
     useEffect(() => {
-        if (
-            user?.role !== 'ADMIN' ||
-            !token
-        ) {
+        if (user?.role !== 'ADMIN' || !token) {
             return
         }
 
         const controller = new AbortController()
 
-        setLoading(true)
-        setError('')
-
-        void getAdminUsers(
-            token,
-            controller.signal,
-        )
+        void getAdminUsers(token, controller.signal)
             .then(data => {
-                if (controller.signal.aborted) {
-                    return
-                }
+                if (controller.signal.aborted) return
 
                 setUsers(data)
+                setError('')
             })
             .catch(caught => {
-                if (controller.signal.aborted) {
-                    return
-                }
+                if (controller.signal.aborted) return
 
                 setError(getErrorMessage(caught))
             })
             .finally(() => {
                 if (!controller.signal.aborted) {
-                    setLoading(false)
+                    setCompletedUsersKey(usersRequestKey)
                 }
             })
 
-        return () => {
-            controller.abort()
-        }
-    }, [
-        token,
-        user?.role,
-        refreshKey,
-    ])
+        return () => controller.abort()
+    }, [token, user?.role, usersRequestKey])
 
     // ==========================================
     // LOAD PLATFORM STATISTICS
@@ -202,44 +202,26 @@ export default function AdminDashboardPage({
 
         const controller = new AbortController()
 
-        setStatsLoading(true)
-        setStatsError('')
-
-        void getDashboardStats(
-            token,
-            controller.signal,
-        )
+        void getDashboardStats(token, controller.signal)
             .then(data => {
-                if (controller.signal.aborted) {
-                    return
-                }
+                if (controller.signal.aborted) return
 
                 setStats(data)
+                setStatsError('')
             })
             .catch(caught => {
-                if (controller.signal.aborted) {
-                    return
-                }
+                if (controller.signal.aborted) return
 
-                setStatsError(
-                    getErrorMessage(caught),
-                )
+                setStatsError(getErrorMessage(caught))
             })
             .finally(() => {
                 if (!controller.signal.aborted) {
-                    setStatsLoading(false)
+                    setCompletedStatsKey(statsRequestKey)
                 }
             })
 
-        return () => {
-            controller.abort()
-        }
-    }, [
-        mode,
-        token,
-        user?.role,
-        refreshKey,
-    ])
+        return () => controller.abort()
+    }, [mode, token, user?.role, statsRequestKey])
 
     // ==========================================
     // FILTER USERS
@@ -630,7 +612,7 @@ export default function AdminDashboardPage({
                                 </p>
                             )}
 
-                            {statsError && (
+                            {!statsLoading && statsError && (
                                 <div
                                     className="dt-admin-error"
                                     role="alert"

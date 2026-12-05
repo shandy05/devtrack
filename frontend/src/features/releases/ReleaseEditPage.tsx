@@ -174,7 +174,7 @@ export default function ReleaseEditPage() {
     const [form, setForm] =
         useState<ReleaseEditForm>(EMPTY_FORM)
 
-    const [loading, setLoading] = useState(true)
+    const [requestLoading, setLoading] = useState(true)
     const [saving, setSaving] = useState(false)
 
     const [error, setError] =
@@ -189,6 +189,9 @@ export default function ReleaseEditPage() {
     // Prevent older requests from overwriting
     // the result of a newer reload request.
     const requestSequence = useRef(0)
+    const [initialLoadedKey, setInitialLoadedKey] = useState<string | null>(null)
+    const routeRequestKey = JSON.stringify([token, projectId, releaseId])
+    const loading = requestLoading || initialLoadedKey !== routeRequestKey
 
     const editable =
         release?.status === 'DRAFT' ||
@@ -274,13 +277,34 @@ export default function ReleaseEditPage() {
     // ==========================================
 
     useEffect(() => {
-        void loadLatest(false)
+        if (!validIds) return
+        const requestId = ++requestSequence.current
 
+        async function loadInitialRelease() {
+            try {
+                const latest = await api.getRelease(projectId, releaseId)
+                if (requestId !== requestSequence.current) return
+                setRelease(latest)
+                setForm(formFromRelease(latest))
+                setError(null)
+                setSuccess(null)
+                setNeedsReload(false)
+            } catch (caught) {
+                if (requestId !== requestSequence.current) return
+                setError('Reload failed. ' + getErrorMessage(caught))
+                setNeedsReload(true)
+            } finally {
+                if (requestId === requestSequence.current) {
+                    setInitialLoadedKey(routeRequestKey)
+                    setLoading(false)
+                }
+            }
+        }
+        void loadInitialRelease()
         return () => {
-            // Ignore any result from an obsolete request.
             requestSequence.current += 1
         }
-    }, [loadLatest])
+    }, [api, projectId, releaseId, validIds, routeRequestKey])
 
     // ==========================================
     // RELOAD LATEST BUTTON HANDLER

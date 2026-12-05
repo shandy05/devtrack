@@ -93,13 +93,31 @@ export default function DefectsPage({
     // API DATA
     // ==========================================
 
-    const [data, setData] =
-        useState<DefectPageResponse | null>(null)
+    const [loadResult, setLoadResult] = useState<{
+        requestKey: string
+        data: DefectPageResponse | null
+        error: string | null
+    } | null>(null)
 
-    const [loading, setLoading] = useState(false)
+    const requestKey = JSON.stringify([
+        token,
+        projectId,
+        statusFilter,
+        priorityFilter,
+        severityFilter,
+        page,
+        refreshKey,
+    ])
 
-    const [error, setError] =
-        useState<string | null>(null)
+    // Ignore results belonging to another request.
+    const currentResult =
+        loadResult?.requestKey === requestKey
+            ? loadResult
+            : null
+
+    const data = currentResult?.data ?? null
+    const error = currentResult?.error ?? null
+    const loading = expanded && currentResult === null
 
     const [notice, setNotice] =
         useState<string | null>(null)
@@ -112,9 +130,6 @@ export default function DefectsPage({
         if (!expanded) return
 
         const controller = new AbortController()
-
-        setLoading(true)
-        setError(null)
 
         void getProjectDefects(
             token,
@@ -131,30 +146,30 @@ export default function DefectsPage({
             .then(result => {
                 if (controller.signal.aborted) return
 
-                setData(result)
+                setLoadResult({
+                    requestKey,
+                    data: result,
+                    error: null,
+                })
 
-                // Refresh the selected defect if it
-                // appears in the returned page.
+                // Refresh the selected defect if present.
                 setSelectedDefect(current => {
                     if (!current) return null
 
                     const updated = result.content.find(
                         defect => defect.id === current.id,
                     )
-
                     return updated ?? current
                 })
             })
             .catch(caught => {
-                if (!controller.signal.aborted) {
-                    setData(null)
-                    setError(getErrorMessage(caught))
-                }
-            })
-            .finally(() => {
-                if (!controller.signal.aborted) {
-                    setLoading(false)
-                }
+                if (controller.signal.aborted) return
+
+                setLoadResult({
+                    requestKey,
+                    data: null,
+                    error: getErrorMessage(caught),
+                })
             })
 
         return () => controller.abort()
@@ -166,7 +181,7 @@ export default function DefectsPage({
         priorityFilter,
         severityFilter,
         page,
-        refreshKey,
+        requestKey,
     ])
 
     // ==========================================
@@ -224,6 +239,10 @@ export default function DefectsPage({
     }
 
     function toggleExpanded(): void {
+        // Fetch fresh defects when reopening the panel.
+        if (!expanded) {
+            setRefreshKey(value => value + 1)
+        }
         setExpanded(current => !current)
         setSelectedDefect(null)
         setShowCreate(false)

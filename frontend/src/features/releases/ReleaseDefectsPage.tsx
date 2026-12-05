@@ -115,7 +115,8 @@ export default function ReleaseDefectsPage() {
 
     const [page, setPage] = useState(0)
 
-    const [loading, setLoading] = useState(true)
+    const [completedRequestKey, setCompletedRequestKey] =
+        useState<string | null>(null)
 
     const [loadError, setLoadError] =
         useState<string | null>(null)
@@ -127,6 +128,12 @@ export default function ReleaseDefectsPage() {
         useState<string | null>(null)
 
     const [refreshKey, setRefreshKey] = useState(0)
+
+    const requestKey = JSON.stringify([
+        token, projectId, releaseId, validIds, page, refreshKey,
+    ])
+
+    const loading = validIds && completedRequestKey !== requestKey
 
     // ==========================================
     // ASSOCIATION MUTATION STATE
@@ -158,9 +165,6 @@ export default function ReleaseDefectsPage() {
 
         let cancelled = false
 
-        setLoading(true)
-        setLoadError(null)
-
         Promise.all([
             api.getRelease(projectId, releaseId),
 
@@ -183,6 +187,7 @@ export default function ReleaseDefectsPage() {
                         return
                     }
 
+                    setLoadError(null)
                     setRelease(releaseResult)
                     setReadiness(readinessResult)
 
@@ -214,7 +219,7 @@ export default function ReleaseDefectsPage() {
             })
             .finally(() => {
                 if (!cancelled) {
-                    setLoading(false)
+                    setCompletedRequestKey(requestKey)
                 }
             })
 
@@ -228,6 +233,7 @@ export default function ReleaseDefectsPage() {
         validIds,
         page,
         refreshKey,
+        requestKey,
     ])
 
     // ==========================================
@@ -433,7 +439,7 @@ export default function ReleaseDefectsPage() {
 
                 {/* ERRORS AND SUCCESS */}
 
-                {loadError && (
+                {!loading && loadError && (
                     <div
                         className="releases-error"
                         role="alert"

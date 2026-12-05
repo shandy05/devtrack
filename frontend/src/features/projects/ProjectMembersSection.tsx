@@ -52,17 +52,32 @@ export default function ProjectMembersSection({
 
     const [expanded, setExpanded] = useState(false)
 
-    const [members, setMembers] =
-        useState<ProjectMemberResponse[]>([])
+    const [memberResult, setMemberResult] = useState<{
+        requestKey: string
+        members: ProjectMemberResponse[]
+        hasLoaded: boolean
+        error: string | null
+    } | null>(null)
 
-    const [hasLoaded, setHasLoaded] = useState(false)
-    const [loading, setLoading] = useState(false)
     const [saving, setSaving] = useState(false)
-
     const [error, setError] = useState<string | null>(null)
     const [notice, setNotice] = useState<string | null>(null)
-
     const [refreshVersion, setRefreshVersion] = useState(0)
+
+    const memberRequestKey = JSON.stringify([
+        project.id, token, refreshVersion,
+    ])
+
+    const currentMemberResult =
+        memberResult?.requestKey === memberRequestKey
+            ? memberResult
+            : null
+
+    const members = currentMemberResult?.members ?? []
+    const hasLoaded = currentMemberResult?.hasLoaded ?? false
+    const loading = expanded && currentMemberResult === null
+    const displayError =
+        error ?? currentMemberResult?.error ?? null
 
     const [memberUserId, setMemberUserId] = useState('')
 
@@ -101,38 +116,34 @@ export default function ProjectMembersSection({
 
         const controller = new AbortController()
 
-        setLoading(true)
-        setError(null)
-
         void getProjectMembers(
             token,
             project.id,
             controller.signal,
         )
             .then(result => {
-                if (!controller.signal.aborted) {
-                    setMembers(result)
-                    setHasLoaded(true)
-                }
+                if (controller.signal.aborted) return
+
+                setMemberResult({
+                    requestKey: memberRequestKey,
+                    members: result,
+                    hasLoaded: true,
+                    error: null,
+                })
             })
             .catch(caught => {
-                if (!controller.signal.aborted) {
-                    setError(messageFrom(caught))
-                }
-            })
-            .finally(() => {
-                if (!controller.signal.aborted) {
-                    setLoading(false)
-                }
+                if (controller.signal.aborted) return
+
+                setMemberResult({
+                    requestKey: memberRequestKey,
+                    members: [],
+                    hasLoaded: false,
+                    error: messageFrom(caught),
+                })
             })
 
         return () => controller.abort()
-    }, [
-        expanded,
-        token,
-        project.id,
-        refreshVersion,
-    ])
+    }, [expanded, token, project.id, memberRequestKey])
 
     function reloadMembers(): void {
         setNotice(null)
@@ -256,7 +267,13 @@ export default function ProjectMembersSection({
                     type="button"
                     className="dt-members-toggle"
                     aria-expanded={expanded}
-                    onClick={() => setExpanded(value => !value)}
+                    onClick={() => {
+                        if (!expanded) {
+                            setError(null)
+                            setRefreshVersion(value => value + 1)
+                        }
+                        setExpanded(value => !value)
+                    }}
                     disabled={saving}
                 >
                     {expanded ? 'Hide Members' : 'View Members'}
@@ -300,12 +317,12 @@ export default function ProjectMembersSection({
                         </p>
                     )}
 
-                    {error && (
+                    {displayError && (
                         <p
                             className="dt-members-error"
                             role="alert"
                         >
-                            {error}
+                            {displayError}
                         </p>
                     )}
 

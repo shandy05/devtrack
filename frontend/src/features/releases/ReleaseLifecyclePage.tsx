@@ -220,8 +220,7 @@ export default function ReleaseLifecyclePage() {
     // REQUEST STATE
     // ========================================
 
-    const [loading, setLoading] =
-        useState(true)
+    const [requestLoading, setLoading] = useState(true)
 
     const [submitting, setSubmitting] =
         useState(false)
@@ -241,6 +240,9 @@ export default function ReleaseLifecyclePage() {
     // Ignore stale responses when a newer request
     // is started or the route changes.
     const requestSequence = useRef(0)
+    const [initialLoadedKey, setInitialLoadedKey] = useState<string | null>(null)
+    const routeRequestKey = JSON.stringify([token, projectId, releaseId])
+    const loading = requestLoading || initialLoadedKey !== routeRequestKey
 
     // ========================================
     // FETCH CURRENT RELEASE AND READINESS
@@ -341,12 +343,41 @@ export default function ReleaseLifecyclePage() {
     // ========================================
 
     useEffect(() => {
-        void loadLatest(false)
+        if (!validIds) return
+        const requestId = ++requestSequence.current
 
+        async function loadInitialRelease() {
+            try {
+                const [latestRelease, latestReadiness] = await Promise.all([
+                    api.getRelease(projectId, releaseId),
+                    api.getReadiness(projectId, releaseId),
+                ])
+                if (requestId !== requestSequence.current) return
+                setRelease(latestRelease)
+                setReadiness(latestReadiness)
+                const transitions = allowedTransitions(latestRelease.status)
+                setTargetStatus(transitions[0] ?? '')
+                setPlannedDate(toLocalDateTime(latestRelease.plannedReleaseAt))
+                setError(null)
+                setSuccess(null)
+                setWarning(null)
+                setRequiresReload(false)
+            } catch (caught) {
+                if (requestId !== requestSequence.current) return
+                setError('Unable to reload release information. ' + getErrorMessage(caught))
+                setRequiresReload(true)
+            } finally {
+                if (requestId === requestSequence.current) {
+                    setInitialLoadedKey(routeRequestKey)
+                    setLoading(false)
+                }
+            }
+        }
+        void loadInitialRelease()
         return () => {
             requestSequence.current += 1
         }
-    }, [loadLatest])
+    }, [api, projectId, releaseId, validIds, routeRequestKey])
 
     // ========================================
     // MANUAL RELOAD

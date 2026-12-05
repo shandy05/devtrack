@@ -377,11 +377,9 @@ export default function TesterDashboardPage() {
     const [counts, setCounts] =
         useState<StatusCounts | null>(null)
 
-    const [projectsLoading, setProjectsLoading] =
-        useState(true)
+    const [finishedProjectsKey, setFinishedProjectsKey] = useState<string | null>(null)
 
-    const [statsLoading, setStatsLoading] =
-        useState(true)
+    const [finishedStatsKey, setFinishedStatsKey] = useState<string | null>(null)
 
     const [projectError, setProjectError] =
         useState('')
@@ -392,8 +390,12 @@ export default function TesterDashboardPage() {
     const [search, setSearch] =
         useState('')
 
-    const [refreshKey, setRefreshKey] =
-        useState(0)
+    const [refreshKey, setRefreshKey] = useState(0)
+
+    const dashboardRequestKey = JSON.stringify([token, user?.role, refreshKey])
+    const isTesterRequest = user?.role === 'TESTER' && Boolean(token)
+    const projectsLoading = isTesterRequest && finishedProjectsKey !== dashboardRequestKey
+    const statsLoading = isTesterRequest && finishedStatsKey !== dashboardRequestKey
 
     // ==========================================
     // LOAD PROJECTS AND ANALYTICS
@@ -404,21 +406,14 @@ export default function TesterDashboardPage() {
             user?.role !== 'TESTER' ||
             !token
         ) {
-            setProjectsLoading(false)
-            setStatsLoading(false)
             return
         }
 
         const controller =
             new AbortController()
 
-        setProjectsLoading(true)
-        setStatsLoading(true)
 
-        setProjectError('')
-        setStatsError('')
 
-        setCounts(null)
 
         async function loadDashboard() {
             let projectsLoaded = false
@@ -435,7 +430,10 @@ export default function TesterDashboardPage() {
                 }
 
                 setProjects(available)
-                setProjectsLoading(false)
+                setProjectError('')
+                setStatsError('')
+                setCounts(null)
+                setFinishedProjectsKey(dashboardRequestKey)
 
                 projectsLoaded = true
 
@@ -476,8 +474,8 @@ export default function TesterDashboardPage() {
                 }
             } finally {
                 if (!controller.signal.aborted) {
-                    setProjectsLoading(false)
-                    setStatsLoading(false)
+                    setFinishedProjectsKey(dashboardRequestKey)
+                    setFinishedStatsKey(dashboardRequestKey)
                 }
             }
         }
@@ -491,6 +489,7 @@ export default function TesterDashboardPage() {
         token,
         user?.role,
         refreshKey,
+        dashboardRequestKey,
     ])
 
     // ==========================================

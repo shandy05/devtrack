@@ -79,68 +79,62 @@ export default function ProjectDetailsPage() {
     // STATE
     // ==========================================
 
-    const [project, setProject] =
-        useState<ProjectResponse | null>(null)
+    const [loadResult, setLoadResult] = useState<{
+        requestKey: string
+        project: ProjectResponse | null
+        error: string | null
+    } | null>(null)
 
-    const [loading, setLoading] =
-        useState(true)
+    const [refreshKey, setRefreshKey] = useState(0)
 
-    const [error, setError] =
-        useState<string | null>(null)
+    const requestKey = JSON.stringify([
+        projectId, token, refreshKey,
+    ])
 
-    const [refreshKey, setRefreshKey] =
-        useState(0)
+    const currentResult = validProjectId && token &&
+        loadResult?.requestKey === requestKey
+        ? loadResult
+        : null
+
+    const project = currentResult?.project ?? null
+    const error = currentResult?.error ?? null
+    const loading = validProjectId && Boolean(token) &&
+        currentResult === null
 
     // ==========================================
     // FETCH PROJECT DETAILS
     // ==========================================
 
     useEffect(() => {
-        if (!validProjectId || !token) {
-            return
-        }
+        if (!validProjectId || !token) return
 
         const controller = new AbortController()
 
-        setLoading(true)
-        setError(null)
-        setProject(null)
-
-        void getProject(
-            token,
-            projectId,
-            controller.signal,
-        )
+        void getProject(token, projectId, controller.signal)
             .then(result => {
-                if (!controller.signal.aborted) {
-                    setProject(result)
-                }
+                if (controller.signal.aborted) return
+
+                setLoadResult({
+                    requestKey,
+                    project: result,
+                    error: null,
+                })
             })
             .catch(caught => {
-                if (!controller.signal.aborted) {
-                    setError(
-                        getErrorMessage(caught),
-                    )
-                }
-            })
-            .finally(() => {
-                if (!controller.signal.aborted) {
-                    setLoading(false)
-                }
+                if (controller.signal.aborted) return
+
+                setLoadResult({
+                    requestKey,
+                    project: null,
+                    error: getErrorMessage(caught),
+                })
             })
 
-        return () => {
-            controller.abort()
-        }
-    }, [
-        token,
-        projectId,
-        validProjectId,
-        refreshKey,
-    ])
+        return () => controller.abort()
+    }, [token, projectId, validProjectId, requestKey])
 
     // ==========================================
-    // PROJECT EDIT PERMISSIONS
+        // PROJECT EDIT PERMISSIONS
     // ==========================================
 
     const isAdmin = user?.role === 'ADMIN'

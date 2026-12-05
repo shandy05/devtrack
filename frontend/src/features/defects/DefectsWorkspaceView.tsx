@@ -103,13 +103,31 @@ export default function DefectsWorkspaceView({
     const [selectedDefect, setSelectedDefect] =
         useState<DefectResponse | null>(null)
 
-    const [data, setData] =
-        useState<DefectPageResponse | null>(null)
+    const [loadResult, setLoadResult] = useState<{
+        requestKey: string
+        data: DefectPageResponse | null
+        error: string | null
+    } | null>(null)
 
-    const [loading, setLoading] = useState(false)
+    const requestKey = JSON.stringify([
+        projectId,
+        token,
+        statusFilter,
+        priorityFilter,
+        severityFilter,
+        page,
+        refreshKey,
+    ])
 
-    const [error, setError] =
-        useState<string | null>(null)
+    // A new project, filter, or refresh invalidates prior results.
+    const currentResult =
+        projectId != null && loadResult?.requestKey === requestKey
+            ? loadResult
+            : null
+
+    const data = currentResult?.data ?? null
+    const error = currentResult?.error ?? null
+    const loading = projectId != null && currentResult === null
 
     const [notice, setNotice] =
         useState<string | null>(null)
@@ -119,16 +137,9 @@ export default function DefectsWorkspaceView({
     // ==========================================
 
     useEffect(() => {
-        if (projectId == null) {
-            setData(null)
-            setLoading(false)
-            return
-        }
+        if (projectId == null) return
 
         const controller = new AbortController()
-
-        setLoading(true)
-        setError(null)
 
         void getProjectDefects(
             token,
@@ -145,7 +156,11 @@ export default function DefectsWorkspaceView({
             .then(result => {
                 if (controller.signal.aborted) return
 
-                setData(result)
+                setLoadResult({
+                    requestKey,
+                    data: result,
+                    error: null,
+                })
 
                 setSelectedDefect(current => {
                     if (!current) return null
@@ -160,13 +175,11 @@ export default function DefectsWorkspaceView({
             .catch(caught => {
                 if (controller.signal.aborted) return
 
-                setError(getMessage(caught))
-                setData(null)
-            })
-            .finally(() => {
-                if (!controller.signal.aborted) {
-                    setLoading(false)
-                }
+                setLoadResult({
+                    requestKey,
+                    data: null,
+                    error: getMessage(caught),
+                })
             })
 
         return () => controller.abort()
@@ -177,9 +190,8 @@ export default function DefectsWorkspaceView({
         priorityFilter,
         severityFilter,
         page,
-        refreshKey,
+        requestKey,
     ])
-
     // ==========================================
     // HANDLERS
     // ==========================================
@@ -196,9 +208,7 @@ export default function DefectsWorkspaceView({
         setSeverityFilter('')
         setSelectedDefect(null)
         setShowCreate(false)
-        setData(null)
         setNotice(null)
-        setError(null)
     }
 
     function clearFilters(): void {

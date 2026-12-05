@@ -400,7 +400,7 @@ export default function ReleasesPage() {
                                                                     className="releases-link"
                                                                     to={
                                                                         `/projects/${projectId}` +
-                                                                        `/releases/${release.id}/manage`
+                                                                        `/releases/${release.id}/lifecycle`
                                                                     }
                                                                 >
                                                                     Manage

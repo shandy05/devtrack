@@ -446,7 +446,7 @@ export default function ReleaseDetailsPage() {
                                 {lifecycleManageable && (
                                     <Link
                                         className="release-overview-action"
-                                        to={`${releasePath}/manage`}
+                                        to={`${releasePath}/lifecycle`}
                                     >
                                         <strong>Manage Lifecycle</strong>
 

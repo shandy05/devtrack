@@ -768,7 +768,7 @@ export default function ReleaseDefectsPage() {
                                         className="release-primary-link"
                                         to={
                                             `/projects/${projectId}` +
-                                            `/releases/${releaseId}/manage`
+                                            `/releases/${releaseId}/lifecycle`
                                         }
                                     >
                                         Manage Lifecycle

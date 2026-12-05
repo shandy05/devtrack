@@ -33,6 +33,45 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Import(SecurityConfig.class)
 class UserControllerSecurityTest {
 
+    // Test-only fixture for ActiveUserJwtFilter.
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.devtrack.repository.UserRepository
+            devtrackMvcActiveUserRepository;
+
+    @org.junit.jupiter.api.BeforeEach
+    void devtrackAllowActiveJwtUsersInMvcTests() {
+
+        org.mockito.Mockito.lenient()
+                .when(
+                    devtrackMvcActiveUserRepository.findById(
+                        org.mockito.ArgumentMatchers.anyLong()
+                    )
+                )
+                .thenAnswer(invocation -> {
+
+                    Long userId = invocation.getArgument(
+                        0,
+                        Long.class
+                    );
+
+                    com.devtrack.entity.AppUser user =
+                            org.mockito.Mockito.mock(
+                                com.devtrack.entity.AppUser.class
+                            );
+
+                    org.mockito.Mockito.lenient()
+                            .when(user.isEnabled())
+                            .thenReturn(true);
+
+                    org.mockito.Mockito.lenient()
+                            .when(user.getId())
+                            .thenReturn(userId);
+
+                    return java.util.Optional.of(user);
+                });
+    }
+
+
     @Autowired
     private MockMvc mockMvc;
 
@@ -73,7 +112,8 @@ class UserControllerSecurityTest {
 
         mockMvc.perform(
                 get("/api/users/me")
-                        .with(jwt().jwt(builder -> builder.subject("1"))))
+                        .with(jwt().jwt(
+                                builder -> builder.subject("1"))))
                 .andExpect(status().isOk())
                 .andExpect(
                         jsonPath("$.fullName")
@@ -97,7 +137,8 @@ class UserControllerSecurityTest {
 
         mockMvc.perform(
                 get("/api/users/me")
-                        .with(jwt().jwt(builder -> builder.subject("1"))))
+                        .with(jwt().jwt(
+                                builder -> builder.subject("1"))))
                 .andExpect(status().isUnauthorized());
     }
 
@@ -107,8 +148,7 @@ class UserControllerSecurityTest {
 
         when(jwtDecoder.decode("invalid-token"))
                 .thenThrow(
-                        new BadJwtException(
-                                "Invalid JWT"));
+                        new BadJwtException("Invalid JWT"));
 
         mockMvc.perform(
                 get("/api/users/me")
@@ -122,9 +162,13 @@ class UserControllerSecurityTest {
     void unapprovedEndpointReturns403()
             throws Exception {
 
+        // This endpoint is not permitted by SecurityConfig.
+        // The denyAll() rule must block authenticated users.
+
         mockMvc.perform(
-                get("/api/projects")
-                        .with(jwt().jwt(builder -> builder.subject("1"))))
+                get("/api/internal/restricted")
+                        .with(jwt().jwt(
+                                builder -> builder.subject("1"))))
                 .andExpect(status().isForbidden());
     }
 }

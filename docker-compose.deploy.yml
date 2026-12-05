@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: devtrack_container_db
+      POSTGRES_USER: devtrack_app
+      POSTGRES_PASSWORD: ${DEPLOY_DB_PASSWORD:?Database password is required}
+
+    volumes:
+      - deploy_pgdata:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devtrack_app -d devtrack_container_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: devtrack-backend:local
+    restart: unless-stopped
+
+    environment:
+      SERVER_PORT: "8083"
+
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/devtrack_container_db
+      SPRING_DATASOURCE_USERNAME: devtrack_app
+      SPRING_DATASOURCE_PASSWORD: ${DEPLOY_DB_PASSWORD:?Database password is required}
+
+      DB_PASSWORD: ${DEPLOY_DB_PASSWORD:?Database password is required}
+      JWT_SECRET: ${DEPLOY_JWT_SECRET:?JWT secret is required}
+
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_FLYWAY_ENABLED: "true"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    expose:
+      - "8083"
+
+  frontend:
+    image: devtrack-frontend:local
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:5175:80"
+
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  deploy_pgdata:

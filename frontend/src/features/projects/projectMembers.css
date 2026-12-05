@@ -1,0 +1,218 @@
+.dt-members-panel {
+    margin-top: 1.5rem;
+}
+
+.dt-members-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.dt-members-toggle,
+.dt-members-submit {
+    border: 0;
+    border-radius: 0.7rem;
+    padding: 0.7rem 1rem;
+    background: #2563eb;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dt-members-toggle:hover,
+.dt-members-submit:hover {
+    background: #1d4ed8;
+}
+
+.dt-members-content {
+    margin-top: 1.25rem;
+}
+
+.dt-members-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    flex-wrap: wrap;
+}
+
+.dt-members-secondary {
+    border: 1px solid #cbd5e1;
+    border-radius: 0.55rem;
+    background: #fff;
+    color: #334155;
+    padding: 0.5rem 0.7rem;
+    cursor: pointer;
+    font: inherit;
+}
+
+.dt-members-error,
+.dt-members-success,
+.dt-members-info,
+.dt-members-empty {
+    padding: 0.8rem 1rem;
+    border-radius: 0.65rem;
+    margin: 0.65rem 0;
+}
+
+.dt-members-error {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.dt-members-success {
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.dt-members-info,
+.dt-members-empty {
+    background: #f8fafc;
+    color: #475569;
+}
+
+.dt-members-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.8rem;
+}
+
+.dt-members-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.94rem;
+}
+
+.dt-members-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+}
+
+.dt-members-table th,
+.dt-members-table td {
+    padding: 0.9rem;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+}
+
+.dt-members-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.dt-members-email,
+.dt-members-id {
+    display: block;
+    font-size: 0.84rem;
+    color: #64748b;
+    margin-top: 0.2rem;
+    overflow-wrap: anywhere;
+}
+
+.dt-members-protected {
+    color: #64748b;
+    font-size: 0.84rem;
+}
+
+.dt-members-danger-outline {
+    background: #fff;
+    border: 1px solid #fca5a5;
+    color: #b91c1c;
+    border-radius: 0.55rem;
+    padding: 0.5rem 0.7rem;
+    cursor: pointer;
+    font: inherit;
+}
+
+.dt-members-danger {
+    background: #b91c1c;
+    border: none;
+    border-radius: 0.55rem;
+    color: #fff;
+    padding: 0.5rem 0.7rem;
+    cursor: pointer;
+    font: inherit;
+}
+
+.dt-members-confirm {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.84rem;
+}
+
+.dt-members-form {
+    margin-top: 1.4rem;
+    padding: 1.2rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.85rem;
+}
+
+.dt-members-form h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.08rem;
+}
+
+.dt-members-form p {
+    color: #64748b;
+    margin: 0 0 1rem;
+}
+
+.dt-members-fields {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+}
+
+.dt-members-field {
+    display: flex;
+    flex: 1 1 190px;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.dt-members-field label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.dt-members-field input,
+.dt-members-field select {
+    min-height: 2.65rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.6rem;
+    background: #fff;
+    color: #0f172a;
+    font: inherit;
+}
+
+.dt-members-toggle:disabled,
+.dt-members-secondary:disabled,
+.dt-members-danger:disabled,
+.dt-members-danger-outline:disabled,
+.dt-members-submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    .dt-members-table th,
+    .dt-members-table td {
+        padding: 0.65rem;
+    }
+
+    .dt-members-submit {
+        width: 100%;
+    }
+}

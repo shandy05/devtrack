@@ -1,0 +1,351 @@
+.dt-assigned-page {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 3rem;
+    color: #17233b;
+}
+
+.dt-assigned-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.dt-assigned-eyebrow {
+    margin: 0 0 0.5rem;
+    color: #2563eb;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.dt-assigned-header h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+    color: #17233b;
+}
+
+.dt-assigned-header p:not(.dt-assigned-eyebrow) {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.dt-assigned-refresh {
+    padding: 0.7rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.6rem;
+    background: #fff;
+    color: #334155;
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.dt-assigned-refresh:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.dt-assigned-message,
+.dt-assigned-error,
+.dt-assigned-warning {
+    padding: 1rem 1.2rem;
+    border-radius: 0.8rem;
+    margin-bottom: 1.25rem;
+}
+
+.dt-assigned-message {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+}
+
+.dt-assigned-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+.dt-assigned-warning {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+}
+
+/* METRICS */
+
+.dt-assigned-metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.dt-assigned-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.3rem;
+    min-width: 0;
+
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+}
+
+.dt-assigned-metric span {
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 650;
+}
+
+.dt-assigned-metric strong {
+    color: #17233b;
+    font-size: 2.15rem;
+    line-height: 1;
+}
+
+/* MAIN PANEL */
+
+.dt-assigned-panel {
+    padding: 1.4rem;
+    min-width: 0;
+
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+}
+
+.dt-assigned-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+}
+
+.dt-assigned-section-heading h2 {
+    margin: 0 0 0.35rem;
+    color: #17233b;
+    font-size: 1.2rem;
+}
+
+.dt-assigned-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.86rem;
+}
+
+/* FILTERS */
+
+.dt-assigned-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(160px, 2fr) minmax(130px, 1fr) minmax(130px, 1fr) auto;
+    align-items: end;
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.dt-assigned-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.dt-assigned-field label {
+    color: #475569;
+    font-weight: 650;
+    font-size: 0.83rem;
+}
+
+.dt-assigned-field input,
+.dt-assigned-field select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 0.65rem 0.75rem;
+
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.6rem;
+
+    color: #17233b;
+    font: inherit;
+}
+
+.dt-assigned-field input:focus,
+.dt-assigned-field select:focus {
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+}
+
+/* TABLE */
+
+.dt-assigned-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dt-assigned-table {
+    width: 100%;
+    min-width: 830px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.dt-assigned-table th {
+    padding: 0.85rem 0.8rem;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dt-assigned-table td {
+    padding: 1rem 0.8rem;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 0.86rem;
+    vertical-align: top;
+}
+
+.dt-assigned-table td strong {
+    display: block;
+    color: #17233b;
+    line-height: 1.5;
+}
+
+.dt-assigned-id,
+.dt-assigned-subtitle {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #64748b;
+    font-size: 0.78rem;
+}
+
+.dt-assigned-status {
+    display: inline-block;
+    padding: 0.3rem 0.55rem;
+    background: #eaf1ff;
+    border-radius: 0.45rem;
+
+    color: #1d4ed8;
+    font-size: 0.76rem;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.dt-assigned-link {
+    display: inline-block;
+    padding: 0.55rem 0.85rem;
+
+    background: #2563eb;
+    border-radius: 0.55rem;
+
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.dt-assigned-link:hover {
+    background: #1d4ed8;
+    color: white;
+}
+
+/* EMPTY AND PAGINATION */
+
+.dt-assigned-empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    background: #f8fafc;
+    border-radius: 0.8rem;
+}
+
+.dt-assigned-empty h3 {
+    margin: 0 0 0.5rem;
+    color: #17233b;
+}
+
+.dt-assigned-empty p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.dt-assigned-empty a {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.dt-assigned-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.4rem;
+}
+
+.dt-assigned-pagination button {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 0.55rem;
+    padding: 0.6rem 1rem;
+    color: #334155;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dt-assigned-pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .dt-assigned-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .dt-assigned-filters {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .dt-assigned-page {
+        padding: 1.25rem 0.9rem 2rem;
+    }
+
+    .dt-assigned-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .dt-assigned-panel {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .dt-assigned-metrics,
+    .dt-assigned-filters {
+        grid-template-columns: 1fr;
+    }
+}

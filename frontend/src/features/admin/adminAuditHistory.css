@@ -1,0 +1,350 @@
+
+.dt-audit-page {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 32px 40px 48px;
+    box-sizing: border-box;
+    color: #17233b;
+}
+
+.dt-audit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.dt-audit-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dt-audit-back:hover {
+    color: #2563eb;
+}
+
+.dt-audit-eyebrow {
+    margin: 0 0 8px;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.dt-audit-header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.dt-audit-header p:not(.dt-audit-eyebrow) {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.dt-audit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: white;
+    color: #334155;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.dt-audit-button:hover:not(:disabled) {
+    background: #f8fafc;
+}
+
+.dt-audit-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.dt-audit-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: fit-content;
+    min-width: 270px;
+    max-width: 100%;
+    padding: 22px;
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: white;
+    box-sizing: border-box;
+}
+
+.dt-audit-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.dt-audit-summary > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dt-audit-summary span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.dt-audit-summary strong {
+    font-size: 26px;
+}
+
+.dt-audit-card {
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: white;
+    min-width: 0;
+}
+
+.dt-audit-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.dt-audit-card-heading h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+}
+
+.dt-audit-card-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.dt-audit-filters {
+    display: grid;
+    grid-template-columns: minmax(240px, 2fr) minmax(180px, 1fr);
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.dt-audit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.dt-audit-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.dt-audit-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    color: #64748b;
+}
+
+.dt-audit-search input {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #17233b;
+    font: inherit;
+    font-size: 13px;
+}
+
+.dt-audit-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: white;
+    color: #17233b;
+    font: inherit;
+    font-size: 13px;
+}
+
+.dt-audit-filter-hint {
+    margin: 0 0 18px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.dt-audit-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dt-audit-table {
+    width: 100%;
+    min-width: 960px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.dt-audit-table th {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.dt-audit-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.dt-audit-table td strong {
+    color: #17233b;
+}
+
+.dt-audit-email {
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+.dt-audit-action {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.dt-audit-role {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.dt-audit-enabled {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.dt-audit-disabled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.dt-audit-state {
+    padding: 40px 16px;
+    color: #64748b;
+    text-align: center;
+    font-size: 14px;
+}
+
+.dt-audit-error {
+    padding: 20px;
+    margin-bottom: 16px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    color: #991b1b;
+}
+
+.dt-audit-error p {
+    color: #991b1b;
+    font-size: 13px;
+}
+
+.dt-audit-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 22px;
+}
+
+.dt-audit-footer > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dt-audit-footer strong {
+    font-size: 13px;
+}
+
+.dt-audit-footer span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.dt-audit-pagination {
+    display: flex;
+    gap: 10px;
+}
+
+@media (max-width: 900px) {
+    .dt-audit-page {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .dt-audit-page {
+        padding: 16px;
+    }
+
+    .dt-audit-card {
+        padding: 16px;
+    }
+
+    .dt-audit-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .dt-audit-header h1 {
+        font-size: 24px;
+    }
+
+    .dt-audit-footer {
+        align-items: stretch;
+    }
+
+    .dt-audit-pagination {
+        justify-content: space-between;
+    }
+}

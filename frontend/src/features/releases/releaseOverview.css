@@ -1,0 +1,135 @@
+/* ==========================================
+   DEVTRACK RELEASE OVERVIEW
+   ========================================== */
+
+.release-overview-actions {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 25px;
+}
+
+/* ==========================================
+   WORKSPACE ACTION CARDS
+   ========================================== */
+
+.release-overview-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    min-height: 160px;
+    padding: 22px;
+
+    border: 1px solid #dfe7f3;
+    border-radius: 12px;
+
+    background: #fafcff;
+    color: #334155;
+
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.release-overview-action:hover {
+    background: #f0f5ff;
+    border-color: #9cb7f0;
+    transform: translateY(-2px);
+}
+
+.release-overview-action:focus-visible {
+    outline: 3px solid #3468e7;
+    outline-offset: 3px;
+}
+
+.release-overview-action strong {
+    color: #17233b;
+    font-size: 16px;
+}
+
+.release-overview-action>span:not(.release-overview-arrow) {
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.release-overview-arrow {
+    margin-top: auto;
+    color: #3468e7;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.release-overview-note {
+    margin: 0 25px 25px;
+    padding: 14px 17px;
+
+    border: 1px solid #dfe7f3;
+    border-radius: 9px;
+
+    background: #f8fafc;
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* ==========================================
+   DESCRIPTION
+   ========================================== */
+
+.release-overview-description {
+    margin: 0 28px 28px;
+    padding: 22px;
+
+    border: 1px solid #e7edf5;
+    border-radius: 11px;
+    background: #fbfcff;
+}
+
+.release-overview-description span {
+    color: #718096;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.release-overview-description p {
+    margin: 11px 0 0;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 900px) {
+    .release-overview-actions {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .release-overview-actions {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .release-overview-action {
+        min-height: 135px;
+    }
+
+    .release-overview-description {
+        margin: 0 18px 18px;
+        padding: 18px;
+    }
+}

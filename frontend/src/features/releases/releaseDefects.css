@@ -1,0 +1,182 @@
+/* ==========================================
+   DEVTRACK RELEASE DEFECT MANAGEMENT
+   ========================================== */
+
+.release-defects-metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    padding: 26px;
+}
+
+.release-defects-metrics>div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid #e5eaf3;
+    border-radius: 11px;
+    background: #fafcff;
+}
+
+.release-defects-metrics span {
+    color: #718096;
+    font-size: 12px;
+}
+
+.release-defects-metrics strong {
+    color: #1e293b;
+    font-size: 24px;
+    letter-spacing: -0.5px;
+}
+
+.release-defects-help {
+    margin: 0 26px 26px;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   LINK DEFECT FORM
+   ========================================== */
+
+.release-defects-form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 28px;
+}
+
+.release-defects-form label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.release-defects-input-row {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.release-defects-input-row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #d6dfeb;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    color: #17233b;
+    font: inherit;
+}
+
+.release-defects-input-row input:focus {
+    border-color: #3468e7;
+    box-shadow:
+        0 0 0 3px rgba(52, 104, 231, 0.1);
+}
+
+.release-defects-form p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   STATUS AND PERMISSION MESSAGES
+   ========================================== */
+
+.release-defects-notice {
+    margin-bottom: 24px;
+    padding: 17px 20px;
+    border: 1px solid #f5dca7;
+    border-radius: 10px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   UNLINK BUTTON
+   ========================================== */
+
+.release-defects-unlink {
+    padding: 9px 14px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff7f7;
+    color: #b42332;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.release-defects-unlink:hover:not(:disabled) {
+    background: #fee8e8;
+}
+
+.release-defects-unlink:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.release-defects-readonly {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* ==========================================
+   BOTTOM NAVIGATION
+   ========================================== */
+
+.release-defects-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 900px) {
+    .release-defects-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .release-defects-metrics {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .release-defects-form {
+        padding: 20px;
+    }
+
+    .release-defects-input-row {
+        flex-direction: column;
+    }
+
+    .release-defects-input-row button {
+        width: 100%;
+    }
+
+    .release-defects-bottom {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .release-defects-bottom a {
+        width: 100%;
+    }
+}

@@ -1,0 +1,178 @@
+@import './projects.css';
+
+/* ==========================================
+   DEVTRACK PROJECT CREATION
+   ========================================== */
+
+.project-create-panel {
+    width: 100%;
+    max-width: 800px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    background: white;
+}
+
+.project-create-panel-heading {
+    padding: 24px 28px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.project-create-panel-heading h2 {
+    margin: 0;
+    color: #17233b;
+    font-size: 20px;
+}
+
+.project-create-panel-heading p {
+    margin: 9px 0 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+.project-create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+}
+
+.project-create-form label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.project-create-form input,
+.project-create-form textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid #d6dfeb;
+    border-radius: 9px;
+    background: white;
+    color: #17233b;
+    font: inherit;
+    font-size: 14px;
+}
+
+.project-create-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.project-create-form input:focus,
+.project-create-form textarea:focus {
+    outline: 3px solid #dbeafe;
+    border-color: #3468e7;
+}
+
+.project-create-form input:disabled,
+.project-create-form textarea:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.project-create-help {
+    margin: 0 0 12px;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.project-create-dates {
+    display: grid;
+    grid-template-columns: repeat(2,
+            minmax(0, 1fr));
+    gap: 18px;
+}
+
+.project-create-dates>div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project-create-error {
+    padding: 15px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fff7f7;
+    color: #b42332;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.project-create-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.project-create-cancel,
+.project-create-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 10px 19px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.project-create-cancel {
+    border: 1px solid #d6dfeb;
+    background: white;
+    color: #475569;
+}
+
+.project-create-submit {
+    border: 0;
+    background: #3468e7;
+    color: white;
+    cursor: pointer;
+}
+
+.project-create-submit:hover:not(:disabled) {
+    background: #2455ca;
+}
+
+.project-create-submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.project-create-notice {
+    margin-bottom: 22px;
+    padding: 15px 18px;
+    border: 1px solid #bbebcc;
+    border-radius: 10px;
+    background: #ecfdf3;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .project-create-form {
+        padding: 20px;
+    }
+
+    .project-create-dates {
+        grid-template-columns: 1fr;
+    }
+
+    .project-create-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .project-create-actions>* {
+        width: 100%;
+    }
+}

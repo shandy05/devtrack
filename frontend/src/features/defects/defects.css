@@ -1,0 +1,309 @@
+.dt-defect-panel {
+    margin-top: 1.5rem;
+}
+
+.dt-defect-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.dt-defect-content {
+    margin-top: 1.5rem;
+}
+
+.dt-defect-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.dt-defect-toolbar p {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin: 0.3rem 0 0;
+}
+
+.dt-defect-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.dt-defect-primary-button,
+.dt-defect-secondary-button {
+    font: inherit;
+    font-weight: 600;
+    border-radius: 0.6rem;
+    padding: 0.65rem 1rem;
+    cursor: pointer;
+}
+
+.dt-defect-primary-button {
+    color: #fff;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+}
+
+.dt-defect-primary-button:hover {
+    background: #1d4ed8;
+}
+
+.dt-defect-secondary-button {
+    color: #334155;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+}
+
+.dt-defect-secondary-button:hover {
+    background: #f8fafc;
+}
+
+.dt-defect-primary-button:disabled,
+.dt-defect-secondary-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   FILTERS
+   ========================================== */
+
+.dt-defect-filters {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.8rem;
+}
+
+.dt-defect-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.dt-defect-field label {
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.9rem;
+}
+
+.dt-defect-field input,
+.dt-defect-field select,
+.dt-defect-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.6rem;
+    padding: 0.7rem 0.8rem;
+    background: #fff;
+    color: #0f172a;
+    font: inherit;
+}
+
+.dt-defect-field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.dt-defect-field input:focus,
+.dt-defect-field select:focus,
+.dt-defect-field textarea:focus {
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+}
+
+/* ==========================================
+   MESSAGES
+   ========================================== */
+
+.dt-defect-error,
+.dt-defect-success,
+.dt-defect-state {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    margin: 1rem 0;
+}
+
+.dt-defect-error {
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.dt-defect-success {
+    color: #065f46;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+}
+
+.dt-defect-state {
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.dt-defect-error p {
+    margin: 0.5rem 0 0.8rem;
+}
+
+/* ==========================================
+   DEFECT LIST
+   ========================================== */
+
+.dt-defect-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.8rem;
+}
+
+.dt-defect-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.dt-defect-table th {
+    padding: 0.85rem;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+}
+
+.dt-defect-table td {
+    padding: 0.9rem 0.85rem;
+    color: #334155;
+    vertical-align: top;
+    border-top: 1px solid #e2e8f0;
+}
+
+.dt-defect-id,
+.dt-defect-title,
+.dt-defect-description {
+    display: block;
+}
+
+.dt-defect-id {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 0.3rem;
+}
+
+.dt-defect-title {
+    color: #0f172a;
+    margin-bottom: 0.3rem;
+    overflow-wrap: anywhere;
+}
+
+.dt-defect-description {
+    max-width: 320px;
+    color: #64748b;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+.dt-defect-status {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dt-defect-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+/* ==========================================
+   CREATE DEFECT FORM
+   ========================================== */
+
+.dt-defect-create {
+    padding: 1.3rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.dt-defect-create-heading {
+    margin-bottom: 1.25rem;
+}
+
+.dt-defect-create-heading h3 {
+    color: #0f172a;
+    margin: 0.3rem 0 0.5rem;
+}
+
+.dt-defect-create-heading p {
+    color: #64748b;
+    margin: 0;
+}
+
+.dt-defect-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.dt-defect-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.dt-defect-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 700px) {
+    .dt-defect-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dt-defect-heading,
+    .dt-defect-toolbar {
+        align-items: stretch;
+    }
+
+    .dt-defect-table th,
+    .dt-defect-table td {
+        padding: 0.65rem;
+    }
+
+    .dt-defect-create {
+        padding: 1rem;
+    }
+}

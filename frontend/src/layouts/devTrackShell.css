@@ -1,0 +1,318 @@
+/* ==========================================
+   FIXED APPLICATION LAYOUT
+   ========================================== */
+
+.dt-app-shell {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: grid;
+    grid-template-columns: 242px minmax(0, 1fr);
+
+    background: #f5f7fb;
+    overflow: hidden;
+}
+
+/* ==========================================
+   SIDEBAR - NEVER MOVES WITH MAIN CONTENT
+   ========================================== */
+
+.dt-shell-sidebar {
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #18263b;
+    color: #f8fafc;
+
+    border-right: 1px solid #283b55;
+
+    overflow: hidden;
+}
+
+/* BRAND */
+
+.dt-shell-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    padding: 1.3rem 1rem 1.1rem;
+    border-bottom: 1px solid #2b3c53;
+
+    flex-shrink: 0;
+}
+
+.dt-shell-brand-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: #2563eb;
+    border-radius: 0.7rem;
+
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 800;
+
+    flex-shrink: 0;
+}
+
+.dt-shell-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.dt-shell-brand-text strong {
+    color: white;
+    font-size: 1.05rem;
+}
+
+.dt-shell-brand-text span {
+    color: #94a3b8;
+    font-size: 0.72rem;
+}
+
+/* ==========================================
+   NAVIGATION
+   ========================================== */
+
+.dt-shell-navigation {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 0.9rem 0.65rem;
+    overflow: hidden;
+}
+
+.dt-shell-nav-group+.dt-shell-nav-group {
+    margin-top: 0.7rem;
+}
+
+.dt-shell-nav-heading {
+    padding: 0 0.75rem;
+    margin: 0.35rem 0 0.45rem;
+
+    color: #94a3b8;
+    font-size: 0.66rem;
+    font-weight: 700;
+
+    letter-spacing: 0.11em;
+}
+
+.dt-shell-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    min-height: 39px;
+    box-sizing: border-box;
+
+    margin: 0.12rem 0;
+    padding: 0.45rem 0.75rem;
+
+    color: #cbd5e1;
+    text-decoration: none;
+
+    border-radius: 0.65rem;
+    font-size: 0.88rem;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+.dt-shell-nav-link:hover {
+    background: #2b3e58;
+    color: white;
+}
+
+.dt-shell-nav-link-active {
+    background: #294f9c;
+    color: white;
+    font-weight: 700;
+}
+
+.dt-shell-nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 23px;
+    height: 23px;
+
+    border-radius: 0.35rem;
+    background: rgba(255, 255, 255, 0.09);
+
+    font-size: 0.76rem;
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+.dt-shell-nav-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   ACCOUNT
+   ========================================== */
+
+.dt-shell-account {
+    padding: 0.85rem;
+    border-top: 1px solid #2b3c53;
+    flex-shrink: 0;
+}
+
+.dt-shell-account-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    padding: 0 0.4rem 0.7rem;
+    overflow: hidden;
+}
+
+.dt-shell-account-details strong {
+    font-size: 0.84rem;
+    color: #f8fafc;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dt-shell-account-details span {
+    font-size: 0.73rem;
+    color: #94a3b8;
+}
+
+.dt-shell-logout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+
+    width: 100%;
+    padding: 0.65rem;
+
+    border: 1px solid #45566e;
+    border-radius: 0.6rem;
+
+    background: #24364e;
+    color: #fff;
+
+    font: inherit;
+    font-size: 0.83rem;
+
+    cursor: pointer;
+}
+
+.dt-shell-logout:hover {
+    background: #344a66;
+}
+
+/* ==========================================
+   MAIN AREA - INDEPENDENT VERTICAL SCROLL
+   ========================================== */
+
+.dt-shell-main-scroll {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+
+    background: #f5f7fb;
+}
+
+/* ==========================================
+   SHORT HEIGHT SCREENS
+   ========================================== */
+
+@media (max-height: 720px) {
+    .dt-shell-brand {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+
+    .dt-shell-navigation {
+        padding-top: 0.4rem;
+        padding-bottom: 0.4rem;
+    }
+
+    .dt-shell-nav-link {
+        min-height: 32px;
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+    }
+
+    .dt-shell-nav-group+.dt-shell-nav-group {
+        margin-top: 0.3rem;
+    }
+
+    .dt-shell-account-details {
+        display: none;
+    }
+}
+
+/* ==========================================
+   COMPACT MOBILE SIDEBAR
+   ========================================== */
+
+@media (max-width: 720px) {
+    .dt-app-shell {
+        grid-template-columns: 68px minmax(0, 1fr);
+    }
+
+    .dt-shell-brand {
+        justify-content: center;
+        padding: 0.8rem 0.3rem;
+    }
+
+    .dt-shell-brand-text,
+    .dt-shell-nav-heading,
+    .dt-shell-nav-label,
+    .dt-shell-account-details,
+    .dt-shell-logout-label {
+        display: none;
+    }
+
+    .dt-shell-navigation {
+        padding: 0.5rem 0.25rem;
+    }
+
+    .dt-shell-nav-link {
+        justify-content: center;
+        padding: 0.5rem 0.2rem;
+    }
+
+    .dt-shell-nav-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .dt-shell-account {
+        padding: 0.5rem 0.25rem;
+    }
+}

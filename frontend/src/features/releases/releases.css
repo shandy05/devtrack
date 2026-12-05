@@ -1,0 +1,486 @@
+/* ==========================================
+   DEVTRACK RELEASE MANAGEMENT
+   ========================================== */
+
+.releases-page {
+    min-height: 100vh;
+    padding: 38px 24px 70px;
+    background: #f5f7fb;
+    color: #17233b;
+}
+
+.releases-container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   BREADCRUMBS
+   ========================================== */
+
+.releases-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+    color: #8490a4;
+    font-size: 13px;
+}
+
+.releases-breadcrumbs a {
+    color: #496dd1;
+    text-decoration: none;
+}
+
+.releases-breadcrumbs strong {
+    color: #334155;
+}
+
+/* ==========================================
+   PAGE HEADER
+   ========================================== */
+
+.releases-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.releases-eyebrow {
+    margin: 0 0 9px;
+    color: #4f72d8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.releases-heading h1 {
+    margin: 0;
+    font-size: clamp(27px, 4vw, 38px);
+    letter-spacing: -1.3px;
+}
+
+.releases-heading p:last-child {
+    margin: 12px 0 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.releases-button {
+    min-height: 42px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #3468e7;
+    color: white;
+    font-weight: 700;
+}
+
+.releases-button:hover:not(:disabled) {
+    background: #2455ca;
+}
+
+.releases-button:disabled {
+    opacity: 0.55;
+}
+
+.releases-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.releases-info span {
+    padding: 9px 14px;
+    border: 1px solid #e0e7f0;
+    border-radius: 8px;
+    background: white;
+}
+
+/* ==========================================
+   PANELS
+   ========================================== */
+
+.releases-panel {
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    background: white;
+}
+
+.releases-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 23px 26px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.releases-panel-header h2 {
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: -0.4px;
+}
+
+.releases-panel-header p {
+    margin: 7px 0 0;
+    color: #8490a4;
+    font-size: 12px;
+}
+
+.releases-state {
+    padding: 48px 25px;
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+}
+
+.releases-error {
+    margin: 18px;
+    padding: 14px 16px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+/* ==========================================
+   TABLES
+   ========================================== */
+
+.releases-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.releases-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.releases-table th {
+    padding: 16px 23px;
+    background: #fafbfd;
+    color: #75849b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.releases-table td {
+    padding: 21px 23px;
+    border-top: 1px solid #edf1f6;
+    color: #526178;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.releases-table td strong {
+    display: block;
+    color: #23314a;
+    font-size: 13px;
+}
+
+.releases-table td small {
+    display: block;
+    margin-top: 7px;
+    color: #94a3b8;
+}
+
+.releases-table tbody tr:hover {
+    background: #fafcff;
+}
+
+.releases-version {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: #f0f3f9;
+    color: #475569;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+}
+
+.releases-link {
+    color: #3468e7;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.releases-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   STATUS BADGES
+   ========================================== */
+
+.releases-status,
+.releases-defect-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.releases-status-draft {
+    background: #e9edf3;
+    color: #59677c;
+}
+
+.releases-status-planned {
+    background: #e9efff;
+    color: #3159c7;
+}
+
+.releases-status-in_progress {
+    background: #fff3d7;
+    color: #9a6200;
+}
+
+.releases-status-released {
+    background: #def7e9;
+    color: #147d46;
+}
+
+.releases-status-cancelled {
+    background: #fee8e8;
+    color: #b42332;
+}
+
+.releases-defect-status {
+    background: #fff2df;
+    color: #a86511;
+}
+
+/* ==========================================
+   PAGINATION
+   ========================================== */
+
+.releases-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 25px;
+    border-top: 1px solid #edf1f6;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.releases-pagination-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.releases-pagination-actions button {
+    padding: 9px 15px;
+    border: 1px solid #dfe6f0;
+    border-radius: 8px;
+    background: white;
+    color: #34517b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.releases-pagination-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.releases-pagination-actions button:hover:not(:disabled) {
+    background: #f3f6fd;
+}
+
+/* ==========================================
+   RELEASE DETAILS
+   ========================================== */
+
+.releases-metadata-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    padding: 28px;
+}
+
+.releases-metadata-grid>div,
+.releases-quality-summary>div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.releases-metadata-grid span,
+.releases-quality-summary span {
+    color: #8090a8;
+    font-size: 12px;
+}
+
+.releases-metadata-grid strong {
+    overflow-wrap: anywhere;
+    color: #334155;
+    font-size: 13px;
+}
+
+.releases-description {
+    margin: 0 28px 28px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   READINESS STATISTICS
+   ========================================== */
+
+.releases-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding: 26px;
+}
+
+.releases-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 22px;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    background: #fbfcff;
+}
+
+.releases-stat span {
+    color: #7a89a0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.releases-stat strong {
+    color: #1e293b;
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+.releases-stat strong.releases-good {
+    color: #15803d;
+}
+
+.releases-stat strong.releases-bad {
+    color: #c2410c;
+}
+
+.releases-progress-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 26px 12px;
+    font-size: 13px;
+}
+
+.releases-progress-header span {
+    color: #64748b;
+}
+
+.releases-progress-track {
+    height: 11px;
+    margin: 0 26px 27px;
+    overflow: hidden;
+    border-radius: 100px;
+    background: #e8edf6;
+}
+
+.releases-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: #3b82f6;
+    transition: width 0.2s ease;
+}
+
+.releases-quality-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0 26px 24px;
+    padding: 24px;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+}
+
+.releases-quality-summary strong {
+    font-size: 17px;
+}
+
+.releases-help {
+    margin: 0 26px 28px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.releases-footer {
+    margin-top: 36px;
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 850px) {
+    .releases-metadata-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .releases-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .releases-page {
+        padding: 22px 14px 45px;
+    }
+
+    .releases-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .releases-panel-header {
+        padding: 19px;
+    }
+
+    .releases-metadata-grid {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+
+    .releases-quality-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .releases-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

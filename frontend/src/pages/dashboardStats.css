@@ -1,0 +1,301 @@
+/* ==========================================
+   DASHBOARD STATISTICS
+   ========================================== */
+
+.dt-dashboard-section {
+    margin: 2rem 0;
+}
+
+.dt-dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.dt-dashboard-heading h2 {
+    color: #17233b;
+    font-size: 1.5rem;
+    margin: 0.3rem 0;
+}
+
+.dt-dashboard-heading p {
+    color: #64748b;
+    margin: 0.35rem 0 0;
+    line-height: 1.6;
+}
+
+.dt-dashboard-refresh {
+    border: 1px solid #cbd5e1;
+    border-radius: 0.7rem;
+    padding: 0.7rem 1rem;
+    background: #fff;
+    color: #334155;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dt-dashboard-refresh:hover {
+    background: #f8fafc;
+}
+
+.dt-dashboard-refresh:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   LOADING AND ERROR STATES
+   ========================================== */
+
+.dt-dashboard-state,
+.dt-dashboard-error {
+    padding: 1.2rem;
+    border-radius: 0.85rem;
+    margin: 1rem 0;
+}
+
+.dt-dashboard-state {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+}
+
+.dt-dashboard-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+.dt-dashboard-error p {
+    margin: 0.5rem 0 1rem;
+}
+
+/* ==========================================
+   METRIC CARDS
+   ========================================== */
+
+.dt-dashboard-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,
+            minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.dt-dashboard-metric {
+    padding: 1.3rem;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.95rem;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+    min-width: 0;
+}
+
+.dt-dashboard-metric>span {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.dt-dashboard-metric>strong {
+    display: block;
+    font-size: 2rem;
+    color: #17233b;
+    margin: 0.6rem 0;
+    line-height: 1.1;
+}
+
+.dt-dashboard-metric>p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   DASHBOARD INSIGHTS
+   ========================================== */
+
+.dt-dashboard-insights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.dt-dashboard-insight-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.95rem;
+    padding: 1.4rem;
+    min-width: 0;
+}
+
+.dt-dashboard-insight-card h3 {
+    color: #17233b;
+    font-size: 1.15rem;
+    margin: 0 0 0.4rem;
+}
+
+.dt-dashboard-insight-card>p {
+    color: #64748b;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin: 0 0 1.25rem;
+}
+
+/* ==========================================
+   DEFECT STATUS DISTRIBUTION
+   ========================================== */
+
+.dt-dashboard-status-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.dt-dashboard-status-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.87rem;
+}
+
+.dt-dashboard-status-meta span {
+    color: #475569;
+}
+
+.dt-dashboard-status-meta strong {
+    color: #17233b;
+}
+
+.dt-dashboard-status-track {
+    height: 9px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.dt-dashboard-status-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: #2563eb;
+    transition: width 0.25s ease;
+}
+
+/* ==========================================
+   PROJECT SUMMARY
+   ========================================== */
+
+.dt-dashboard-project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.dt-dashboard-project-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    text-decoration: none;
+    color: inherit;
+
+    padding: 1rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.dt-dashboard-project-item:hover {
+    border-color: #93c5fd;
+    background: #eff6ff;
+}
+
+.dt-dashboard-project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.dt-dashboard-project-info strong {
+    color: #17233b;
+    overflow-wrap: anywhere;
+}
+
+.dt-dashboard-project-info span {
+    color: #64748b;
+    font-size: 0.82rem;
+}
+
+.dt-dashboard-project-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.dt-dashboard-project-stats span {
+    display: inline-block;
+    padding: 0.35rem 0.6rem;
+    background: #e2e8f0;
+    color: #334155;
+    border-radius: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+   ========================================== */
+
+@media (max-width: 950px) {
+    .dt-dashboard-insights {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dt-dashboard-heading {
+        align-items: stretch;
+    }
+
+    .dt-dashboard-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    .dt-dashboard-metric {
+        padding: 1rem;
+    }
+
+    .dt-dashboard-metric>strong {
+        font-size: 1.65rem;
+    }
+
+    .dt-dashboard-insight-card {
+        padding: 1rem;
+    }
+
+    .dt-dashboard-project-item {
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 380px) {
+    .dt-dashboard-metrics {
+        grid-template-columns: 1fr;
+    }
+}

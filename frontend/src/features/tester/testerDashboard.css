@@ -1,0 +1,505 @@
+.dt-tester-page {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 32px 40px 48px;
+    box-sizing: border-box;
+    color: #17233b;
+}
+
+.dt-tester-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.dt-tester-eyebrow {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin: 0 0 10px;
+}
+
+.dt-tester-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 10px;
+    font-size: 29px;
+    line-height: 1.25;
+}
+
+.dt-tester-header h1 svg {
+    color: #2563eb;
+    flex-shrink: 0;
+}
+
+.dt-tester-header p:not(.dt-tester-eyebrow) {
+    margin: 0 0 10px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.dt-tester-welcome {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.dt-tester-refresh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: white;
+    color: #334155;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.dt-tester-refresh:hover:not(:disabled) {
+    background: #f8fafc;
+}
+
+.dt-tester-refresh:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.dt-tester-tabs {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.dt-tester-tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 15px;
+    border: 1px solid #dbe3ef;
+    border-radius: 9px;
+    background: white;
+    color: #475569;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.dt-tester-tab.active {
+    border-color: #93c5fd;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+/* ==========================================
+   ANALYTICS METRICS
+   ========================================== */
+
+.dt-tester-analytics {
+    display: grid;
+    grid-template-columns: repeat(5,
+            minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.dt-tester-analytics-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 165px;
+    padding: 20px;
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+}
+
+.dt-tester-analytics-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-height: 40px;
+    color: #64748b;
+}
+
+.dt-tester-analytics-top svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.dt-tester-analytics-top span {
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.dt-tester-analytics-card strong {
+    margin: 10px 0;
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 800;
+    color: #17233b;
+    font-variant-numeric: tabular-nums;
+}
+
+.dt-tester-analytics-card p {
+    margin: auto 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+.dt-tester-analytics-card.projects svg {
+    color: #2563eb;
+}
+
+.dt-tester-analytics-card.resolved svg {
+    color: #d97706;
+}
+
+.dt-tester-analytics-card.verified svg {
+    color: #16a34a;
+}
+
+.dt-tester-analytics-card.reopened svg {
+    color: #dc2626;
+}
+
+.dt-tester-analytics-card.closed svg {
+    color: #0f766e;
+}
+
+.dt-tester-analytics-message {
+    margin: 0 0 18px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.dt-tester-analytics-note {
+    margin: 18px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   VERIFICATION SHORTCUT
+   ========================================== */
+
+.dt-tester-quick-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 21px 24px;
+    margin-bottom: 24px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 13px;
+}
+
+.dt-tester-quick-action h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 7px;
+    color: #1e3a8a;
+    font-size: 16px;
+}
+
+.dt-tester-quick-action h2 svg {
+    flex-shrink: 0;
+}
+
+.dt-tester-quick-action p {
+    margin: 0;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.dt-tester-quick-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 15px;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.dt-tester-quick-link:hover {
+    color: white;
+    background: #1d4ed8;
+}
+
+/* ==========================================
+   PROJECT DIRECTORY
+   ========================================== */
+
+.dt-tester-section {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.dt-tester-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.dt-tester-section-header h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+}
+
+.dt-tester-section-header p {
+    color: #64748b;
+    margin: 0;
+    font-size: 13px;
+}
+
+.dt-tester-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 230px;
+    padding: 0 12px;
+    color: #64748b;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+}
+
+.dt-tester-search input {
+    height: 42px;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #17233b;
+    font: inherit;
+    font-size: 13px;
+}
+
+.dt-tester-project-grid {
+    display: grid;
+    grid-template-columns: repeat(2,
+            minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dt-tester-project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.dt-tester-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dt-tester-key {
+    color: #2563eb;
+    background: #eff6ff;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.dt-tester-status {
+    color: #475569;
+    background: #f1f5f9;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.dt-tester-project-card h3 {
+    font-size: 18px;
+    margin: 17px 0 9px;
+    overflow-wrap: anywhere;
+}
+
+.dt-tester-description {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0 0 18px;
+    flex: 1;
+}
+
+.dt-tester-updated {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 18px;
+}
+
+.dt-tester-card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.dt-tester-action-primary,
+.dt-tester-action-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dt-tester-action-primary {
+    color: white;
+    background: #2563eb;
+}
+
+.dt-tester-action-primary:hover {
+    color: white;
+    background: #1d4ed8;
+}
+
+.dt-tester-action-secondary {
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #334155;
+}
+
+.dt-tester-state {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+    padding: 45px 18px;
+    text-align: center;
+    color: #64748b;
+}
+
+.dt-tester-state h3 {
+    color: #334155;
+    margin: 0;
+}
+
+.dt-tester-state p {
+    margin: 0;
+    max-width: 480px;
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+.dt-tester-error {
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.dt-tester-error p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1300px) {
+    .dt-tester-analytics {
+        grid-template-columns: repeat(3,
+                minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+    .dt-tester-page {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 760px) {
+    .dt-tester-analytics {
+        grid-template-columns: repeat(2,
+                minmax(0, 1fr));
+    }
+
+    .dt-tester-project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .dt-tester-page {
+        padding: 16px;
+    }
+
+    .dt-tester-header h1 {
+        font-size: 24px;
+    }
+
+    .dt-tester-analytics {
+        grid-template-columns: 1fr;
+    }
+
+    .dt-tester-analytics-card {
+        min-height: 135px;
+    }
+
+    .dt-tester-section {
+        padding: 16px;
+    }
+
+    .dt-tester-search {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dt-tester-quick-action {
+        padding: 16px;
+    }
+
+    .dt-tester-quick-link {
+        width: 100%;
+    }
+}

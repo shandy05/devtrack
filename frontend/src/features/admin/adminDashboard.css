@@ -1,0 +1,381 @@
+.dt-admin-page {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 3rem;
+    box-sizing: border-box;
+    color: #17233b;
+}
+
+.dt-admin-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.dt-admin-eyebrow {
+    margin: 0 0 0.5rem;
+    color: #2563eb;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.dt-admin-header h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+    line-height: 1.25;
+}
+
+.dt-admin-header p:not(.dt-admin-eyebrow) {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.dt-admin-tabs {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.dt-admin-tab {
+    display: inline-flex;
+    padding: 0.7rem 1rem;
+    border-radius: 0.6rem;
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 650;
+    background: white;
+    border: 1px solid #dbe3ef;
+}
+
+.dt-admin-tab-active {
+    background: #eaf1ff;
+    border-color: #9eb9ff;
+    color: #1d4ed8;
+}
+
+.dt-admin-metrics {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.dt-admin-metric,
+.dt-admin-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+    min-width: 0;
+}
+
+.dt-admin-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+}
+
+.dt-admin-metric span {
+    color: #64748b;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.dt-admin-metric strong {
+    font-size: 2rem;
+    line-height: 1;
+    color: #17233b;
+}
+
+.dt-admin-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.dt-admin-card {
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.dt-admin-panels .dt-admin-card {
+    margin-bottom: 0;
+}
+
+.dt-admin-card h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.15rem;
+    color: #17233b;
+}
+
+.dt-admin-card p {
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 0.88rem;
+}
+
+.dt-admin-role-list {
+    margin-top: 1.2rem;
+}
+
+.dt-admin-role-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 0.9rem;
+}
+
+.dt-admin-role-row:last-child {
+    border-bottom: none;
+}
+
+.dt-admin-role-row strong {
+    color: #17233b;
+    font-size: 1rem;
+}
+
+.dt-admin-section-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.dt-admin-section-top p {
+    margin: 0.2rem 0 0;
+}
+
+.dt-admin-action-links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.dt-admin-primary-link,
+.dt-admin-secondary-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: 0.6rem;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.dt-admin-primary-link {
+    background: #2563eb;
+    color: white;
+}
+
+.dt-admin-primary-link:hover {
+    background: #1d4ed8;
+    color: white;
+}
+
+.dt-admin-secondary-link {
+    color: #2563eb;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+}
+
+.dt-admin-secondary-button {
+    padding: 0.7rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.6rem;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 650;
+}
+
+.dt-admin-secondary-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.dt-admin-message,
+.dt-admin-error {
+    padding: 1.2rem;
+    border-radius: 0.8rem;
+    margin-bottom: 1.25rem;
+}
+
+.dt-admin-message {
+    border: 1px solid #e2e8f0;
+    background: white;
+    color: #64748b;
+}
+
+.dt-admin-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+.dt-admin-error p {
+    color: #991b1b;
+}
+
+.dt-admin-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 2fr) minmax(140px, 1fr) minmax(140px, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.dt-admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.dt-admin-field label {
+    font-size: 0.82rem;
+    font-weight: 650;
+    color: #475569;
+}
+
+.dt-admin-field input,
+.dt-admin-field select {
+    width: 100%;
+    min-height: 42px;
+    padding: 0.65rem 0.75rem;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.6rem;
+    background: #fff;
+    color: #17233b;
+    font: inherit;
+}
+
+.dt-admin-field input:focus,
+.dt-admin-field select:focus {
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+}
+
+.dt-admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dt-admin-table {
+    width: 100%;
+    min-width: 740px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.dt-admin-table th {
+    padding: 0.9rem;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 750;
+}
+
+.dt-admin-table td {
+    padding: 1rem 0.9rem;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 0.86rem;
+    vertical-align: middle;
+}
+
+.dt-admin-table td strong {
+    color: #17233b;
+}
+
+.dt-admin-status {
+    display: inline-block;
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.5rem;
+    font-size: 0.76rem;
+    font-weight: 750;
+}
+
+.dt-admin-status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.dt-admin-status-disabled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.dt-admin-empty {
+    padding: 2rem;
+    text-align: center;
+    color: #64748b;
+}
+
+.dt-admin-readonly-note {
+    margin-top: 1.25rem;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 1250px) {
+    .dt-admin-metrics {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .dt-admin-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .dt-admin-filters {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .dt-admin-page {
+        padding: 1.25rem 1rem 2rem;
+    }
+
+    .dt-admin-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .dt-admin-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .dt-admin-card {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .dt-admin-metrics,
+    .dt-admin-filters {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,151 @@
+.dt-defects-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.dt-defects-workspace-top,
+.dt-defects-workspace-toolbar,
+.dt-defects-workspace-filters,
+.dt-defects-workspace-details,
+.dt-defects-workspace-empty {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+    padding: 1.3rem;
+    min-width: 0;
+}
+
+.dt-defects-workspace-top,
+.dt-defects-workspace-toolbar,
+.dt-defects-workspace-selected-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.dt-defects-workspace-eyebrow {
+    color: #2563eb;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin: 0 0 0.4rem;
+}
+
+.dt-defects-workspace-top h2,
+.dt-defects-workspace-toolbar h2,
+.dt-defects-workspace-selected-heading h2 {
+    color: #17233b;
+    font-size: 1.12rem;
+    margin: 0 0 0.35rem;
+}
+
+.dt-defects-workspace-top p,
+.dt-defects-workspace-toolbar p {
+    color: #64748b;
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.dt-defects-workspace-project-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 220px;
+    max-width: 100%;
+}
+
+.dt-defects-workspace-project-picker label {
+    color: #475569;
+    font-size: 0.83rem;
+    font-weight: 650;
+}
+
+.dt-defects-workspace-project-picker select {
+    width: 100%;
+    max-width: 350px;
+    padding: 0.7rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.6rem;
+    background: #fff;
+    color: #17233b;
+    font: inherit;
+}
+
+.dt-defects-workspace-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.dt-defects-workspace-filters {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 0.85rem;
+}
+
+.dt-defects-workspace-filters .dt-defect-field {
+    min-width: 0;
+}
+
+.dt-defects-workspace-filters select {
+    width: 100%;
+}
+
+.dt-defects-workspace-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    scroll-margin-top: 1rem;
+}
+
+.dt-defects-workspace-details .dt-discussion {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.dt-defects-workspace-empty h2 {
+    color: #17233b;
+    margin: 0 0 0.5rem;
+}
+
+.dt-defects-workspace-empty p {
+    color: #64748b;
+    margin: 0;
+}
+
+@media (max-width: 1100px) {
+    .dt-defects-workspace-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+
+    .dt-defects-workspace-top,
+    .dt-defects-workspace-toolbar,
+    .dt-defects-workspace-filters,
+    .dt-defects-workspace-details {
+        padding: 1rem;
+    }
+
+    .dt-defects-workspace-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .dt-defects-workspace-project-picker {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dt-defects-workspace-project-picker select {
+        max-width: none;
+    }
+}

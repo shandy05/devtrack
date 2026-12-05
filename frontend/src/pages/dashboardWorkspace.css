@@ -1,0 +1,388 @@
+/* ==========================================
+   DASHBOARD CONTENT
+   ========================================== */
+
+.dt-dashboard-workspace {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 100%;
+    box-sizing: border-box;
+
+    padding: 2rem 2.5rem 3rem;
+    margin: 0 auto;
+
+    color: #17233b;
+}
+
+.dt-workspace-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+
+    margin-bottom: 1.5rem;
+}
+
+.dt-workspace-eyebrow {
+    margin: 0 0 0.5rem;
+    color: #2563eb;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.dt-workspace-page-header h1 {
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.3;
+
+    margin: 0 0 0.5rem;
+    color: #17233b;
+}
+
+.dt-workspace-page-header p:not(.dt-workspace-eyebrow) {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.dt-workspace-refresh,
+.dt-workspace-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.55rem;
+
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.dt-workspace-refresh {
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #334155;
+}
+
+.dt-workspace-refresh:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.dt-workspace-link {
+    background: #2563eb;
+    color: #fff;
+}
+
+.dt-workspace-link:hover {
+    background: #1d4ed8;
+    color: #fff;
+}
+
+/* ==========================================
+   WELCOME
+   ========================================== */
+
+.dt-workspace-welcome {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    margin-bottom: 1.5rem;
+    color: #475569;
+}
+
+.dt-workspace-welcome strong {
+    color: #17233b;
+}
+
+.dt-workspace-welcome span {
+    margin-left: 0.5rem;
+    padding: 0.25rem 0.55rem;
+
+    border-radius: 999px;
+    background: #dbeafe;
+
+    color: #1d4ed8;
+    font-size: 0.73rem;
+    font-weight: 700;
+}
+
+/* ==========================================
+   METRIC CARDS
+   ========================================== */
+
+.dt-workspace-metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(165px, 1fr));
+    gap: 1rem;
+
+    margin-bottom: 1.5rem;
+}
+
+.dt-workspace-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+
+    min-width: 0;
+    padding: 1.2rem;
+
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+
+    box-shadow: 0 3px 16px rgba(15, 23, 42, 0.03);
+}
+
+.dt-workspace-metric span {
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.dt-workspace-metric strong {
+    color: #17233b;
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+.dt-workspace-metric small {
+    color: #64748b;
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   CARDS AND PANELS
+   ========================================== */
+
+.dt-workspace-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.25rem;
+}
+
+.dt-workspace-card {
+    min-width: 0;
+    margin-bottom: 1.25rem;
+    padding: 1.4rem;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+    background: white;
+}
+
+.dt-workspace-card h2,
+.dt-workspace-info h2 {
+    margin: 0 0 0.4rem;
+    color: #17233b;
+    font-size: 1.15rem;
+}
+
+.dt-workspace-card p,
+.dt-workspace-info p {
+    margin: 0 0 1.2rem;
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 0.87rem;
+}
+
+.dt-workspace-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.dt-workspace-info {
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+
+    border: 1px solid #dbeafe;
+    border-radius: 0.8rem;
+    background: #eff6ff;
+}
+
+.dt-workspace-info p {
+    margin-bottom: 0;
+    color: #475569;
+}
+
+.dt-workspace-highlight {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 1.25rem;
+    padding: 1.25rem;
+
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.8rem;
+}
+
+.dt-workspace-highlight span {
+    color: #475569;
+    font-weight: 600;
+}
+
+.dt-workspace-highlight strong {
+    color: #2563eb;
+    font-size: 2rem;
+}
+
+/* ==========================================
+   STATUS BREAKDOWN
+   ========================================== */
+
+.dt-workspace-status-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.dt-workspace-status-heading {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 0.35rem;
+    color: #475569;
+    font-size: 0.85rem;
+}
+
+.dt-workspace-status-heading strong {
+    color: #17233b;
+}
+
+.dt-workspace-track {
+    height: 9px;
+    overflow: hidden;
+
+    border-radius: 999px;
+    background: #e2e8f0;
+}
+
+.dt-workspace-track-fill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: inherit;
+}
+
+/* ==========================================
+   PROJECT LIST
+   ========================================== */
+
+.dt-workspace-projects {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.dt-workspace-project {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    padding: 1rem;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+}
+
+.dt-workspace-project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.dt-workspace-project-info strong {
+    color: #17233b;
+    overflow-wrap: anywhere;
+}
+
+.dt-workspace-project-info span,
+.dt-workspace-project-info small {
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.dt-workspace-empty,
+.dt-workspace-message,
+.dt-workspace-error {
+    padding: 1.25rem;
+    border-radius: 0.8rem;
+}
+
+.dt-workspace-empty,
+.dt-workspace-message {
+    color: #64748b;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+}
+
+.dt-workspace-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+.dt-workspace-error p {
+    margin: 0.5rem 0 1rem;
+}
+
+/* ==========================================
+   RESPONSIVE MAIN PAGE
+   ========================================== */
+
+@media (max-width: 1100px) {
+    .dt-workspace-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .dt-dashboard-workspace {
+        padding: 1.2rem 0.9rem 2rem;
+    }
+
+    .dt-workspace-page-header {
+        flex-direction: column;
+    }
+
+    .dt-workspace-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .dt-workspace-metric {
+        padding: 0.85rem;
+    }
+
+    .dt-workspace-metric strong {
+        font-size: 1.6rem;
+    }
+
+    .dt-workspace-card {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .dt-workspace-metrics {
+        grid-template-columns: 1fr;
+    }
+}

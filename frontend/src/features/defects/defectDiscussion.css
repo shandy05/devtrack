@@ -1,0 +1,238 @@
+.dt-discussion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+}
+
+.dt-discussion-card {
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+    background: #ffffff;
+}
+
+.dt-discussion-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+}
+
+.dt-discussion-heading h3 {
+    margin: 0 0 0.35rem;
+    color: #0f172a;
+    font-size: 1.1rem;
+}
+
+.dt-discussion-heading p {
+    color: #64748b;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ACTIVITY TIMELINE */
+
+.dt-activity-list {
+    list-style: none;
+    padding: 0 0 0 0.4rem;
+    margin: 0;
+}
+
+.dt-activity-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    column-gap: 0.75rem;
+    padding-bottom: 1.25rem;
+}
+
+.dt-activity-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 12px;
+    bottom: -1px;
+    width: 2px;
+    background: #dbeafe;
+}
+
+.dt-activity-marker {
+    position: relative;
+    z-index: 1;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #2563eb;
+    border: 3px solid #dbeafe;
+    margin-top: 4px;
+}
+
+.dt-activity-item strong {
+    color: #0f172a;
+    font-size: 0.92rem;
+}
+
+.dt-activity-item p {
+    margin: 0.4rem 0;
+    color: #334155;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.dt-activity-item time {
+    display: block;
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+/* COMMENT FORM */
+
+.dt-discussion-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding-bottom: 1.25rem;
+}
+
+.dt-discussion-form label {
+    color: #334155;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.dt-discussion-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    resize: vertical;
+    min-height: 85px;
+    padding: 0.75rem;
+    border-radius: 0.65rem;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #0f172a;
+    font: inherit;
+}
+
+.dt-discussion-form textarea:focus {
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+}
+
+/* COMMENTS */
+
+.dt-comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.dt-comment {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    background: #f8fafc;
+    padding: 1rem;
+    min-width: 0;
+}
+
+.dt-comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.dt-comment-header strong {
+    display: block;
+    color: #0f172a;
+}
+
+.dt-comment-header span {
+    display: block;
+    color: #64748b;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.dt-comment-body {
+    color: #334155;
+    line-height: 1.6;
+    margin: 0.8rem 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.dt-comment-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.dt-comment-actions>button:not(.dt-defect-primary-button):not(.dt-defect-secondary-button) {
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0.2rem 0.4rem;
+}
+
+.dt-comment-actions>button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.dt-comment-confirm {
+    margin-top: 0.75rem;
+    padding: 0.8rem;
+    background: #fff1f2;
+    border-radius: 0.65rem;
+}
+
+.dt-comment-confirm p {
+    color: #9f1239;
+    margin: 0 0 0.7rem;
+    font-weight: 600;
+}
+
+.dt-comment-delete {
+    background: #be123c;
+    color: #fff;
+    border: none;
+    border-radius: 0.55rem;
+    padding: 0.6rem 0.8rem;
+    margin-right: 0.5rem;
+    cursor: pointer;
+    font: inherit;
+}
+
+.dt-comment-delete:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .dt-discussion {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dt-discussion-card {
+        padding: 1rem;
+    }
+
+    .dt-comment {
+        padding: 0.8rem;
+    }
+}

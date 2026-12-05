@@ -1,0 +1,464 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #152036;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* ==========================================
+   LOGIN SCREEN
+   ========================================== */
+
+.auth-screen {
+  min-height: 100vh;
+  background: #eef2f8;
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   LOGIN BRAND PANEL
+   ========================================== */
+
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 72px;
+  color: #fff;
+
+  background:
+    radial-gradient(ellipse at 85% 85%,
+      rgba(37, 99, 235, 0.35),
+      transparent 55%),
+    linear-gradient(145deg,
+      #101a32,
+      #172d57);
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.brand-logo-mark {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 11px;
+  color: #fff;
+  background: #4f7bff;
+  font-size: 20px;
+}
+
+.brand-content {
+  max-width: 530px;
+}
+
+.eyebrow,
+.section-caption {
+  margin: 0 0 16px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.auth-brand .eyebrow {
+  color: #8caeff;
+}
+
+.auth-brand h1 {
+  margin: 0;
+  font-size: clamp(38px, 4vw, 62px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.auth-brand h1 span {
+  color: #8faeff;
+}
+
+.brand-description {
+  margin-top: 28px;
+  max-width: 470px;
+  color: #c3d0e8;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.brand-footer {
+  color: #9eafcd;
+  font-size: 12px;
+}
+
+/* ==========================================
+   LOGIN FORM PANEL
+   ========================================== */
+
+.auth-panel {
+  display: grid;
+  place-items: center;
+  padding: 40px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-card .eyebrow {
+  color: #4b70dd;
+}
+
+.login-card h2 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+.form-description {
+  margin: 14px 0 36px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card label {
+  margin: 0 0 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.login-card input {
+  width: 100%;
+  height: 48px;
+  margin-bottom: 23px;
+  padding: 0 15px;
+  border: 1px solid #d6dfeb;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #152036;
+}
+
+.login-card input:focus {
+  border-color: #4b70dd;
+  box-shadow:
+    0 0 0 3px rgba(75, 112, 221, 0.1);
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 49px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #3468e7;
+  color: white;
+  font-weight: 700;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #2455ca;
+}
+
+.error-message {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  color: #b91c1c;
+  background: #fef2f2;
+  font-size: 13px;
+}
+
+.form-note {
+  margin-top: 26px;
+  color: #8491a7;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.loading-screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: #f5f7fb;
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* ==========================================
+   DASHBOARD
+   ========================================== */
+
+.dashboard {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 6%;
+  border-bottom: 1px solid #e4eaf2;
+  background: white;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-role {
+  color: #52627d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.secondary-button {
+  padding: 10px 16px;
+  border: 1px solid #dbe2ec;
+  border-radius: 9px;
+  color: #334155;
+  background: white;
+  font-weight: 700;
+}
+
+.secondary-button:hover {
+  background: #f4f7fb;
+}
+
+.dashboard-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 65px 28px;
+}
+
+.dashboard-intro .eyebrow {
+  color: #5273d4;
+}
+
+.dashboard-intro h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -1.3px;
+}
+
+.dashboard-intro>p:last-child {
+  margin-top: 14px;
+  color: #64748b;
+}
+
+.profile-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 36px;
+  padding: 28px;
+  border: 1px solid #e4eaf2;
+  border-radius: 16px;
+  background: white;
+}
+
+.section-caption {
+  color: #72819a;
+}
+
+.profile-panel h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.profile-email {
+  margin: 9px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.profile-meta {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.role-pill {
+  padding: 8px 12px;
+  border-radius: 100px;
+  background: #eaf0ff;
+  color: #3057c8;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.profile-id {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* ==========================================
+   DASHBOARD MODULE CARDS
+   ========================================== */
+
+.modules-section {
+  margin-top: 52px;
+}
+
+.section-heading h2 {
+  margin: 0 0 23px;
+  font-size: 24px;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.module-card {
+  min-height: 240px;
+  padding: 26px;
+  border: 1px solid #e4eaf2;
+  border-radius: 16px;
+  background: white;
+}
+
+.module-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 11px;
+  background: #eaf0ff;
+  color: #3468e7;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.module-card h3 {
+  margin: 25px 0 12px;
+  font-size: 19px;
+}
+
+.module-card p {
+  min-height: 57px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.module-status {
+  color: #3468e7;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dashboard-footer {
+  margin-top: 55px;
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 900px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-brand {
+    min-height: 310px;
+    padding: 32px;
+  }
+
+  .auth-brand h1 {
+    font-size: 36px;
+  }
+
+  .brand-content {
+    margin: 35px 0;
+  }
+
+  .auth-panel {
+    padding: 50px 24px;
+  }
+
+  .module-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    padding: 16px;
+  }
+
+  .header-role {
+    display: none;
+  }
+
+  .dashboard-main {
+    padding: 40px 16px;
+  }
+
+  .profile-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-meta {
+    align-items: flex-start;
+  }
+}

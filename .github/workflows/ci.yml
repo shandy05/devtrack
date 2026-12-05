@@ -1,8 +1,5 @@
 name: DevTrack CI
 
-
-name: DevTrack CI
-
 on:
   push:
     branches:
@@ -23,29 +20,20 @@ jobs:
 
     env:
       DB_PASSWORD: ci_test_password
-
-      # Base64-encoded synthetic CI-only signing key
       JWT_SECRET: Y2ktdGVzdC1vbmx5LXNpZ25pbmcta2V5LTIwMjYhISE=
-
-      # Synthetic integration-test accounts
       DEVTRACK_TEST_PM_PASSWORD: DevTrack-CI-Manager-Only-2026!
       DEVTRACK_TEST_DEV_PASSWORD: DevTrack-CI-Developer-Only-2026!
-
-      # Enable the test fixtures only in CI
       SPRING_FLYWAY_LOCATIONS: classpath:db/migration,classpath:db/ci
 
     services:
       postgres:
         image: postgres:16
-
         env:
           POSTGRES_DB: devtrack_db
           POSTGRES_USER: devtrack_user
           POSTGRES_PASSWORD: ci_test_password
-
         ports:
           - 5434:5432
-
         options: >-
           --health-cmd "pg_isready -U devtrack_user -d devtrack_db"
           --health-interval 10s
@@ -68,14 +56,14 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
 
-      - name: Verify test fixture resource
+      - name: Verify CI fixture exists
         run: |
           test -f src/test/resources/db/ci/V9000__ci_integration_fixtures.sql
 
-      - name: Run Maven tests and verify
+      - name: Run Maven tests
         run: bash ./mvnw -B -ntp clean verify
 
-      - name: Upload Maven test reports on failure
+      - name: Upload test reports on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
@@ -110,89 +98,5 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
-      - name: Build production frontend
-        run: npm run build
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-jobs:
-  backend:
-    name: Backend - Java 21 Tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-
-    env:
-      DB_PASSWORD: ci_test_password
-      JWT_SECRET: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_DB: devtrack_db
-          POSTGRES_USER: devtrack_user
-          POSTGRES_PASSWORD: ci_test_password
-        ports:
-          - 5434:5432
-        options: >-
-          --health-cmd "pg_isready -U devtrack_user -d devtrack_db"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 10
-
-    defaults:
-      run:
-        working-directory: backend
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Set up Java 21
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: maven
-          cache-dependency-path: backend/pom.xml
-
-      - name: Run Maven tests and verify
-        run: bash ./mvnw -B -ntp clean verify
-
-  frontend:
-    name: Frontend - Lint and Build
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    defaults:
-      run:
-        working-directory: frontend
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run ESLint
-        run: npm run lint
-
-      - name: Build production frontend
+      - name: Build frontend
         run: npm run build

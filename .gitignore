@@ -2,3 +2,11 @@
 .env
 
 .vscode/
+
+# Temporary frontend repair backups
+*.tsx.before_*
+*.tsx.pre_checked_fix
+
+# Python temporary files
+__pycache__/
+*.pyc

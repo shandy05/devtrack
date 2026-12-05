@@ -31,11 +31,17 @@ class ReleaseReadinessApiIntegrationTest {
 
     private static final String MANAGER_EMAIL = "project.manager@example.com";
 
-    private static final String MANAGER_PASSWORD = "DevTrackPMTest2026!";
+    private static final String MANAGER_PASSWORD =
+            System.getenv().getOrDefault(
+                    "DEVTRACK_TEST_PM_PASSWORD",
+                    "DevTrackPMTest2026!");
 
     private static final String DEVELOPER_EMAIL = "devtrack.test@example.com";
 
-    private static final String DEVELOPER_PASSWORD = "DevTrackTest2026!";
+    private static final String DEVELOPER_PASSWORD =
+            System.getenv().getOrDefault(
+                    "DEVTRACK_TEST_DEV_PASSWORD",
+                    "DevTrackTest2026!");
 
     // ==========================================
     // EXISTING RELEASE FIXTURES

@@ -35,6 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -315,7 +316,9 @@ class ReleasePersistenceIntegrationTest {
 
         assertEquals(2L, release.getVersion());
 
-        OffsetDateTime releasedAt = OffsetDateTime.now(ZoneOffset.UTC);
+        OffsetDateTime releasedAt = OffsetDateTime
+                .now(ZoneOffset.UTC)
+                .truncatedTo(ChronoUnit.MICROS);
 
         release.setStatus(ReleaseStatus.RELEASED);
         release.setReleasedAt(releasedAt);

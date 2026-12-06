@@ -31,6 +31,8 @@ services:
       DB_PASSWORD: ${DEPLOY_DB_PASSWORD:?Database password is required}
       JWT_SECRET: ${DEPLOY_JWT_SECRET:?JWT secret is required}
 
+      JWT_ISSUER: "http://localhost:5175"
+
       SPRING_JPA_HIBERNATE_DDL_AUTO: validate
       SPRING_FLYWAY_ENABLED: "true"
 

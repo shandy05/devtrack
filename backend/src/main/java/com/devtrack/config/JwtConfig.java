@@ -1,4 +1,3 @@
-
 package com.devtrack.config;
 
 import java.util.Base64;
@@ -19,17 +18,19 @@ import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 @Configuration
 public class JwtConfig {
 
-    // Valid URL-form issuer for local development.
     public static final String ISSUER = "http://localhost:8083";
+
+    @Value("${JWT_ISSUER:http://localhost:8083}")
+    private String issuer = ISSUER;
 
     @Bean
     public SecretKey jwtSigningKey(
             @Value("${JWT_SECRET}") String encodedSecret) {
+
         byte[] keyBytes;
 
         try {
-            keyBytes = Base64.getDecoder()
-                    .decode(encodedSecret);
+            keyBytes = Base64.getDecoder().decode(encodedSecret);
         } catch (IllegalArgumentException exception) {
             throw new IllegalStateException(
                     "JWT_SECRET must be valid Base64",
@@ -47,8 +48,8 @@ public class JwtConfig {
     }
 
     @Bean
-    public JwtEncoder jwtEncoder(
-            SecretKey jwtSigningKey) {
+    public JwtEncoder jwtEncoder(SecretKey jwtSigningKey) {
+
         return NimbusJwtEncoder
                 .withSecretKey(jwtSigningKey)
                 .algorithm(MacAlgorithm.HS256)
@@ -56,16 +57,15 @@ public class JwtConfig {
     }
 
     @Bean
-    public JwtDecoder jwtDecoder(
-            SecretKey jwtSigningKey) {
+    public JwtDecoder jwtDecoder(SecretKey jwtSigningKey) {
+
         NimbusJwtDecoder decoder = NimbusJwtDecoder
                 .withSecretKey(jwtSigningKey)
                 .macAlgorithm(MacAlgorithm.HS256)
                 .build();
 
         decoder.setJwtValidator(
-                JwtValidators.createDefaultWithIssuer(
-                        ISSUER));
+                JwtValidators.createDefaultWithIssuer(issuer));
 
         return decoder;
     }

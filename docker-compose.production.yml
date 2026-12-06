@@ -1,0 +1,90 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: devtrack_prod
+      POSTGRES_USER: devtrack_app
+      POSTGRES_PASSWORD: ${DEPLOY_DB_PASSWORD:?Database password required}
+
+    volumes:
+      - production_pgdata:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devtrack_app -d devtrack_prod"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - database
+
+  backend:
+    build: ./backend
+    image: devtrack-backend:production
+    restart: unless-stopped
+
+    environment:
+      SERVER_PORT: "8083"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/devtrack_prod
+      SPRING_DATASOURCE_USERNAME: devtrack_app
+      SPRING_DATASOURCE_PASSWORD: ${DEPLOY_DB_PASSWORD:?Database password required}
+      DB_PASSWORD: ${DEPLOY_DB_PASSWORD:?Database password required}
+      JWT_SECRET: ${DEPLOY_JWT_SECRET:?JWT secret required}
+      JWT_ISSUER: https://$\{DEPLOY_DOMAIN:\?Domain required}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_FLYWAY_ENABLED: "true"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - database
+      - application
+
+  frontend:
+    build: ./frontend
+    image: devtrack-frontend:production
+    restart: unless-stopped
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    networks:
+      - application
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+
+    environment:
+      DEPLOY_DOMAIN: ${DEPLOY_DOMAIN:?Domain required}
+
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+    depends_on:
+      - frontend
+
+    networks:
+      - application
+
+volumes:
+  production_pgdata:
+  caddy_data:
+  caddy_config:
+
+networks:
+  database:
+    internal: true
+  application:

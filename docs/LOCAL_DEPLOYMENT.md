@@ -1,43 +1,68 @@
-# DevTrack Local Deployment Guide
+# DevTrack — Local Deployment Guide
 
-## 1. Prerequisites
+## 1. Overview
 
-- Docker Desktop
-- Git
-- Available local port 5175
+DevTrack runs locally using:
 
-Docker builds the Java and React applications,
-so a local Java or Node installation is not required
-for the containerized deployment.
+- PostgreSQL 16
+- Java 21 / Spring Boot
+- React / Nginx
+- Docker Compose
 
-## 2. Clone the Repository
+Application:
 
-    git clone https://github.com/shandy05/devtrack.git
-    cd devtrack
+http://localhost:5175
 
-## 3. Configure Environment
+The application binds to 127.0.0.1 and is not
+publicly hosted.
 
-Create a private environment file:
+## 2. Required Files
 
-    mkdir -p deploy
+Deployment configuration:
 
-    umask 077
+- docker-compose.deploy.yml
+- docker-compose.portfolio.yml
 
-    printf 'DEPLOY_DB_PASSWORD=%s\n' \
-      "$(openssl rand -hex 32)" > deploy/.env
+Private credentials:
 
-    printf 'DEPLOY_JWT_SECRET=%s\n' \
-      "$(openssl rand -base64 48 | tr -d '\n')" \
-      >> deploy/.env
+- deploy/.env
 
-Run these commands only for a new installation.
+The environment file must provide:
 
-Do not overwrite existing credentials when reusing
-an established database.
+- DEPLOY_DB_PASSWORD
+- DEPLOY_JWT_SECRET
+- DEPLOY_PORTFOLIO_JWT_SECRET
 
-Do not commit deploy/.env to Git.
+All secrets must remain outside Git.
+
+Do not overwrite credentials for an existing database.
+
+For a fresh installation, create unique random
+credentials before starting the deployment.
+
+## 3. Database Configuration
+
+The deployment has two PostgreSQL databases:
+
+devtrack_container_db
+  Original isolated Docker database
+
+devtrack_portfolio_db
+  Restored development project data
+
+The portfolio database contains the original
+development users, projects, defects and releases.
+
+The administrator created in devtrack_container_db
+is separate and is not automatically present in
+devtrack_portfolio_db.
+
+Existing development account passwords are retained
+through their imported password hashes.
 
 ## 4. Build Docker Images
+
+From the repository root:
 
     docker build \
       -t devtrack-backend:local ./backend
@@ -45,129 +70,154 @@ Do not commit deploy/.env to Git.
     docker build \
       -t devtrack-frontend:local ./frontend
 
-## 5. Start DevTrack
+## 5. Start the Portfolio Application
 
-    docker compose \
-      --env-file deploy/.env \
-      -f docker-compose.deploy.yml \
-      -p devtrack-isolated \
-      up -d
+    ./scripts/portfolio.sh start
 
-## 6. Access the Application
+This command uses both Docker Compose files.
 
-Open:
+Do not start the portfolio deployment using only
+docker-compose.deploy.yml, because that configuration
+selects the original isolated Docker database.
+
+## 6. Open DevTrack
+
+URL:
 
 http://localhost:5175
 
-A fresh installation requires an initial administrator
-account to be provisioned securely.
+Sign in using an account that exists in the
+portfolio database.
 
-Public registration creates a developer account
-and cannot assign administrator privileges.
+Do not assume the original isolated Docker
+administrator account exists in this database.
 
 ## 7. Check Container Status
 
-    docker compose \
-      --env-file deploy/.env \
-      -f docker-compose.deploy.yml \
-      -p devtrack-isolated \
-      ps
+    ./scripts/portfolio.sh status
 
 Expected:
 
-- postgres: healthy
-- backend: healthy
-- frontend: running
+postgres: healthy
+backend: healthy
+frontend: running
 
-## 8. Run Validation
+## 8. Validate the Deployment
 
-    ./scripts/validate-local-deployment.sh
+    ./scripts/portfolio.sh validate
 
 Expected:
 
-    ALL DEVTRACK LOCAL DEPLOYMENT CHECKS PASSED
+ALL DEVTRACK PORTFOLIO CHECKS PASSED
 
-The validation checks Docker services, HTTP endpoints,
-administrator presence and credential protection.
+The validation checks:
+
+- Docker configuration
+- PostgreSQL and Spring Boot health
+- Frontend availability
+- Correct portfolio database connection
+- Imported record counts
+- Protected API behavior
+- Actuator restrictions
+- Git protection of deployment credentials
+
+The dataset counts are a baseline for this
+particular restored portfolio installation.
 
 ## 9. Stop DevTrack
 
-    docker compose \
-      --env-file deploy/.env \
-      -f docker-compose.deploy.yml \
-      -p devtrack-isolated \
-      down
+    ./scripts/portfolio.sh stop
 
-This preserves the database volume.
+This stops the containers while preserving
+PostgreSQL's persistent volume.
 
-WARNING: Do not use down -v unless intentionally
-deleting persistent database data.
+Never use docker compose down -v unless you
+intend to delete the persistent database volume.
 
-## 10. View Backend Logs
+## 10. View Logs
 
-    docker compose \
-      --env-file deploy/.env \
-      -f docker-compose.deploy.yml \
-      -p devtrack-isolated \
-      logs --tail=100 backend
+    ./scripts/portfolio.sh logs
 
-## 11. Database Backup
+## 11. Back Up the Portfolio Database
 
-Create a private backup folder:
+From the repository root:
 
     mkdir -p "$HOME/devtrack-backups"
     chmod 700 "$HOME/devtrack-backups"
-
-Create a backup:
-
     umask 077
 
     docker compose \
       --env-file deploy/.env \
       -f docker-compose.deploy.yml \
+      -f docker-compose.portfolio.yml \
       -p devtrack-isolated \
       exec -T postgres \
-      pg_dump -U devtrack_app \
-      -d devtrack_container_db -Fc \
-      > "$HOME/devtrack-backups/devtrack-backup.dump"
+      pg_dump \
+      -U devtrack_app \
+      -d devtrack_portfolio_db \
+      -Fc \
+      > "$HOME/devtrack-backups/devtrack-portfolio.dump"
 
-Backups should be stored outside the Git repository.
+This saves a custom-format PostgreSQL archive.
 
-A recovery test using a separate PostgreSQL 16
-container has been completed successfully.
+Keep backups private and outside the repository.
+Test restoration periodically.
 
-## 12. Port Configuration
+## 12. Restore on Another Installation
+
+A GitHub clone does not include the portfolio data.
+
+First configure Docker credentials and start the
+PostgreSQL service.
+
+Create an empty database named:
+
+devtrack_portfolio_db
+
+Then restore a verified PostgreSQL archive into
+that empty database with pg_restore.
+
+Do not restore into an already populated database
+without a separate recovery plan.
+
+After restoration, start the application using
+both Compose files.
+
+## 13. Ports
 
 Development frontend: 5174
 Development backend: 8083
 Development PostgreSQL: 5434
 
-Docker deployment frontend: 5175
+Docker frontend: 5175
 Docker backend: Internal 8083
 Docker PostgreSQL: Internal 5432
 
-The databases use separate persistent volumes.
+## 14. Security
 
-## 13. Security Notes
+- Database ports are not exposed publicly.
+- JWT authentication protects application APIs.
+- Nginx blocks public access to Actuator.
+- Portfolio JWT signing credentials are separate.
+- Secrets are stored in ignored environment files.
+- The frontend is bound to localhost.
 
-- JWT is required for authenticated API requests.
-- PostgreSQL is not publicly exposed.
-- Internal Actuator endpoints are blocked by Nginx.
-- Deployment credentials must remain private.
-- The frontend binds to 127.0.0.1 only.
-- The application does not require paid cloud hosting.
+This configuration is intended for local development
+and portfolio demonstrations.
 
-Public deployment requires additional security
-hardening and HTTPS configuration.
+Public exposure requires additional security work.
 
-## 14. Verified Results
+## 15. Verified Baseline
 
-- Backend: 694 tests passed
-- PostgreSQL: Healthy
-- Backend: Healthy
-- Frontend: HTTP 200
-- Protected API: HTTP 401 without authentication
-- Public Actuator: HTTP 404
-- Administrator login: Verified
-- JWT issuer: Verified
-- Database restore: Verified
+Backend tests: 694 passed
+
+Imported data:
+- Users: 4
+- Projects: 3
+- Defects: 4
+- Releases: 5
+
+Docker health: Passed
+JWT verification: Passed
+API security checks: Passed
+Database restore test: Passed

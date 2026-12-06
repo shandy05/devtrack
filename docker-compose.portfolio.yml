@@ -1,0 +1,5 @@
+services:
+  backend:
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/devtrack_portfolio_db
+      JWT_SECRET: ${DEPLOY_PORTFOLIO_JWT_SECRET:?Portfolio JWT secret required}
